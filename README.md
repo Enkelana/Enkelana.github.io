@@ -84,10 +84,10 @@ enkelana.al {
 - **Referencat nuk janë në faqe** — përmbanin email-in e një personi të tretë.
 - **Nuk ka menu mobile.** Nën 46rem nav-i i seksioneve fshihet; faqja mbetet një
   scroll i vetëm, pra nuk humbet asgjë.
-- **Linku i LinkedIn-it** pikon te `linkedin.com/in/enkelana-laci98`. URL-ja ashtu
-  siç ishte shkruar te CV-ja (`enkelanalaçi98`) kthen 404 — LinkedIn-i i bën slug-et
-  vetëm me ASCII, pra pa `ç`, dhe me vizë. Varianti i përdorur ekziston (kthen
-  authwall, jo 404), por nuk shihet dot pa qenë i kyçur, pra meriton një konfirmim.
+- **Linku i LinkedIn-it** është `linkedin.com/in/enkelana-laci98`, i konfirmuar.
+  URL-ja ashtu siç ishte shkruar te CV-ja (`enkelanalaçi98`) kthen 404: LinkedIn-i
+  i bën slug-et vetëm me ASCII, pra pa `ç`. Nëse CV-ja rishkruhet ndonjëherë, ky
+  është shkrimi i saktë.
 
 ## Licenca
 
