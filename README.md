@@ -15,6 +15,7 @@ en/index.html           faqja anglisht
 assets/
   style.css             një fletë stili për të dyja faqet
   app.js                tema, scroll-spy, zbulimi gjatë rrëshqitjes
+  fonts/                Space Grotesk (vetëm titujt) + licenca OFL
   enkelana-laci.jpg     portreti
 ```
 
@@ -31,6 +32,15 @@ Klasa `.reveal` vihet nga JavaScript-i, pra pa të asgjë nuk mbetet e fshehur.
 
 Lëvizjet respektojnë `prefers-reduced-motion`. Nën 54rem nav-i i seksioneve bëhet rresht
 që rrëshqet horizontalisht, në vend që të fshihet.
+
+## Fonti
+
+Titujt dhe emri janë me **Space Grotesk** (licencë OFL, `assets/fonts/OFL.txt`) — një
+skedar variabël woff2, 22 KB, nënbashkësia latine, që mbulon `ë`, `ç`, `Ë`, `Ç`.
+Trupi i tekstit mbetet font sistemi, pra faqja lexohet para se fonti të mbërrijë.
+
+Skedari rri brenda repo-s, nuk merret nga Google Fonts: ashtu vizitorët nuk i
+njoftojnë një server të tretë se e hapën faqen.
 
 ## Si e hap lokal
 

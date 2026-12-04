@@ -2,6 +2,24 @@
    Një fletë stili për të dyja gjuhët. Pa framework, pa build. */
 
 /* ============================================================
+   0. Fonti i titujve
+   Space Grotesk, variabël, nënbashkësia latin (U+0000–00FF) — mbulon ë, ç, Ë, Ç.
+   Vetëm titujt dhe emri; trupi i tekstit mbetet font sistemi, që faqja të mos
+   presë asgjë për t'u lexuar. Licenca: assets/fonts/OFL.txt
+   ============================================================ */
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("fonts/space-grotesk-var.woff2") format("woff2-variations"),
+       url("fonts/space-grotesk-var.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+2000-206F, U+2122, U+2212;
+}
+
+/* ============================================================
    1. Tokenat
    ============================================================ */
 
@@ -9,6 +27,8 @@
   color-scheme: light dark;
 
   /* Tipografia */
+  --display: "Space Grotesk", ui-sans-serif, system-ui, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
   --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI Variable Text",
     "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", "Cascadia Mono", "Segoe UI Mono",
@@ -135,9 +155,10 @@ body {
 img { display: block; max-width: 100%; height: auto; }
 
 h1, h2, h3 {
+  font-family: var(--display);
   line-height: 1.08;
-  letter-spacing: -0.025em;
-  font-weight: 680;
+  letter-spacing: -0.02em;
+  font-weight: 650;
   text-wrap: balance;
 }
 
@@ -209,6 +230,7 @@ a { color: inherit; }
 }
 
 .brand {
+  font-family: var(--display);
   font-weight: 650;
   letter-spacing: -0.02em;
   text-decoration: none;
@@ -408,7 +430,8 @@ main > section + section { border-top: 1px solid var(--line); }
 
 .hero h1 {
   font-size: var(--t-display);
-  letter-spacing: -0.045em;
+  font-weight: 600;
+  letter-spacing: -0.035em;
   line-height: 0.92;
   margin-bottom: 1.1rem;
 }
