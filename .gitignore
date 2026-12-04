@@ -1,0 +1,23 @@
+# Node (vetëm për dev server-in lokal)
+node_modules/
+npm-debug.log*
+yarn-error.log*
+package-lock.json
+
+# OS
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# Editorë
+.vs/
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+
+# Të përkohshme
+dist/
+tmp/
+*.log
