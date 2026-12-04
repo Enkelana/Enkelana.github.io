@@ -1,91 +1,114 @@
 /* Enkelana Laçi — personal site
-   Një fletë stili për të dyja gjuhët. Pa framework. */
+   Një fletë stili për të dyja gjuhët. Pa framework, pa build. */
+
+/* ============================================================
+   1. Tokenat
+   ============================================================ */
 
 :root {
   color-scheme: light dark;
 
-  --bg: #fbfaf9;
-  --bg-raised: #ffffff;
-  --bg-sunken: #f2efec;
-  --text: #1c1a18;
-  --text-muted: #5d5751;
-  --text-faint: #837c74;
-  --line: #e2ddd7;
-  --line-strong: #cdc5bc;
-  --accent: #8a6a4b;
-  --accent-text: #6f533a;
-  --accent-soft: #f0e7dd;
-  --focus: #2563eb;
-  --shadow: 0 1px 2px rgb(28 26 24 / 6%), 0 8px 24px -12px rgb(28 26 24 / 18%);
+  /* Tipografia */
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI Variable Text",
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", "Segoe UI Mono",
+    "Roboto Mono", Menlo, Consolas, monospace;
 
-  --measure: 68ch;
-  --radius: 10px;
-  --radius-lg: 16px;
-  --pad-x: clamp(1.25rem, 5vw, 3rem);
+  /* Shkalla e madhësive — rritet me ekranin, pa kërcime */
+  --t-display: clamp(2.75rem, 1.1rem + 7vw, 6.5rem);
+  --t-h2: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
+  --t-h3: clamp(1.0625rem, 1rem + 0.3vw, 1.2rem);
+  --t-lede: clamp(1.0625rem, 1rem + 0.45vw, 1.3125rem);
+  --t-body: clamp(0.975rem, 0.95rem + 0.14vw, 1.0625rem);
+  --t-small: 0.875rem;
+  --t-label: 0.75rem;
+
+  /* Ritmi */
+  --pad-x: clamp(1.25rem, 5vw, 4rem);
+  --gap-section: clamp(4rem, 9vw, 8rem);
+  --max: 76rem;
+  --measure: 62ch;
+
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 22px;
+  --r-pill: 999px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 480ms;
+
+  /* Ngjyrat — dritë */
+  --bg: #fcfcfb;
+  --surface: #ffffff;
+  --elev: #f4f3f1;
+  --ink: #111110;
+  --ink-2: #57544f;
+  --ink-3: #8a8681;
+  --line: #e7e4df;
+  --line-2: #d2cec8;
+  --accent: #c2410c;
+  --accent-ink: #ffffff;
+  --accent-soft: #fdf1e9;
+  --focus: #1d4ed8;
+  --shadow-1: 0 1px 2px rgb(17 17 16 / 5%);
+  --shadow-2: 0 2px 4px rgb(17 17 16 / 4%), 0 12px 28px -14px rgb(17 17 16 / 20%);
+  --shadow-3: 0 2px 6px rgb(17 17 16 / 6%), 0 24px 56px -22px rgb(17 17 16 / 28%);
 }
 
+/* Ngjyrat — errësirë. Të njëjtat emra, që pjesa tjetër e fletës të mos dijë
+   fare për temën. */
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #15130f;
-    --bg-raised: #1e1b17;
-    --bg-sunken: #11100d;
-    --text: #f1ece6;
-    --text-muted: #b5aca1;
-    --text-faint: #8d8378;
-    --line: #322d27;
-    --line-strong: #474038;
-    --accent: #cfa878;
-    --accent-text: #dcbb90;
-    --accent-soft: #2a241d;
-    --focus: #7aa5ff;
-    --shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 8px 24px -12px rgb(0 0 0 / 70%);
+  :root:not([data-theme="light"]) {
+    --bg: #0c0c0b;
+    --surface: #151513;
+    --elev: #1d1c1a;
+    --ink: #f5f3f0;
+    --ink-2: #a9a39c;
+    --ink-3: #79736c;
+    --line: #262521;
+    --line-2: #37342f;
+    --accent: #fb923c;
+    --accent-ink: #1a1105;
+    --accent-soft: #241a12;
+    --focus: #8ab0ff;
+    --shadow-1: 0 1px 2px rgb(0 0 0 / 40%);
+    --shadow-2: 0 2px 4px rgb(0 0 0 / 40%), 0 12px 28px -14px rgb(0 0 0 / 70%);
+    --shadow-3: 0 2px 6px rgb(0 0 0 / 45%), 0 24px 56px -22px rgb(0 0 0 / 80%);
   }
-}
-
-/* Zgjedhja manuale e temës mbizotëron sistemin */
-:root[data-theme="light"] {
-  color-scheme: light;
-  --bg: #fbfaf9;
-  --bg-raised: #ffffff;
-  --bg-sunken: #f2efec;
-  --text: #1c1a18;
-  --text-muted: #5d5751;
-  --text-faint: #837c74;
-  --line: #e2ddd7;
-  --line-strong: #cdc5bc;
-  --accent: #8a6a4b;
-  --accent-text: #6f533a;
-  --accent-soft: #f0e7dd;
-  --focus: #2563eb;
-  --shadow: 0 1px 2px rgb(28 26 24 / 6%), 0 8px 24px -12px rgb(28 26 24 / 18%);
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #15130f;
-  --bg-raised: #1e1b17;
-  --bg-sunken: #11100d;
-  --text: #f1ece6;
-  --text-muted: #b5aca1;
-  --text-faint: #8d8378;
-  --line: #322d27;
-  --line-strong: #474038;
-  --accent: #cfa878;
-  --accent-text: #dcbb90;
-  --accent-soft: #2a241d;
-  --focus: #7aa5ff;
-  --shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 8px 24px -12px rgb(0 0 0 / 70%);
+  --bg: #0c0c0b;
+  --surface: #151513;
+  --elev: #1d1c1a;
+  --ink: #f5f3f0;
+  --ink-2: #a9a39c;
+  --ink-3: #79736c;
+  --line: #262521;
+  --line-2: #37342f;
+  --accent: #fb923c;
+  --accent-ink: #1a1105;
+  --accent-soft: #241a12;
+  --focus: #8ab0ff;
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 40%);
+  --shadow-2: 0 2px 4px rgb(0 0 0 / 40%), 0 12px 28px -14px rgb(0 0 0 / 70%);
+  --shadow-3: 0 2px 6px rgb(0 0 0 / 45%), 0 24px 56px -22px rgb(0 0 0 / 80%);
 }
 
-*,
-*::before,
-*::after { box-sizing: border-box; }
+:root[data-theme="light"] { color-scheme: light; }
 
+/* ============================================================
+   2. Bazat
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
 
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -94,170 +117,190 @@ html {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
 body {
   background: var(--bg);
-  color: var(--text);
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
-  font-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--t-body);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-x: hidden;
 }
 
 img { display: block; max-width: 100%; height: auto; }
 
-a {
-  color: var(--accent-text);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-}
-a:hover { text-decoration-thickness: 2px; }
-
-:where(a, button, [tabindex]):focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
 h1, h2, h3 {
-  line-height: 1.15;
-  letter-spacing: -0.015em;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  font-weight: 680;
   text-wrap: balance;
-  font-weight: 650;
 }
 
 p { text-wrap: pretty; }
 
-/* ---------- Skip link ---------- */
+a { color: inherit; }
 
-.skip-link {
-  position: absolute;
-  left: 0.5rem;
-  top: -4rem;
-  z-index: 100;
-  background: var(--bg-raised);
-  color: var(--text);
-  padding: 0.6rem 1rem;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  transition: top 120ms ease-out;
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
-.skip-link:focus { top: 0.5rem; }
 
-/* ---------- Layout ---------- */
+::selection { background: var(--accent); color: var(--accent-ink); }
 
 .wrap {
   width: 100%;
-  max-width: 68rem;
+  max-width: var(--max);
   margin-inline: auto;
   padding-inline: var(--pad-x);
 }
 
-main > section {
-  padding-block: clamp(3rem, 7vw, 5.5rem);
-  border-top: 1px solid var(--line);
-}
-main > section:first-child { border-top: 0; }
-
-.section-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.75rem 1rem;
-  margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
-}
-
-.section-head h2 {
-  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.1rem);
-}
-
-.section-head .kicker {
-  font-size: 0.78rem;
-  letter-spacing: 0.1em;
+/* Etiketat e vogla me hapësirë — ngjyra teknike e gjithë faqes */
+.label {
+  font-family: var(--mono);
+  font-size: var(--t-label);
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--text-faint);
-  font-weight: 600;
+  color: var(--ink-3);
+  font-weight: 500;
 }
 
-/* ---------- Header ---------- */
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -5rem;
+  z-index: 200;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 0.7rem 1.1rem;
+  border-radius: var(--r-sm);
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 160ms var(--ease);
+}
+.skip-link:focus { top: 1rem; }
+
+/* ============================================================
+   3. Koka
+   ============================================================ */
 
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 50;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--line);
+  z-index: 100;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: saturate(1.6) blur(14px);
+  -webkit-backdrop-filter: saturate(1.6) blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 200ms linear, background 200ms linear;
 }
+.site-header[data-scrolled] { border-bottom-color: var(--line); }
 
-.site-header .wrap {
+.site-header > .wrap {
   display: flex;
   align-items: center;
   gap: 1rem;
-  min-height: 3.75rem;
+  min-height: 4rem;
 }
 
 .brand {
   font-weight: 650;
-  letter-spacing: -0.01em;
-  color: var(--text);
+  letter-spacing: -0.02em;
   text-decoration: none;
   margin-right: auto;
   white-space: nowrap;
+  font-size: 0.975rem;
+}
+.brand::after {
+  content: "";
+  display: inline-block;
+  width: 5px; height: 5px;
+  margin-left: 0.45rem;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: 0.12em;
 }
 
 .site-nav {
   display: flex;
-  gap: clamp(0.75rem, 2vw, 1.5rem);
+  gap: clamp(0.5rem, 1.6vw, 1.35rem);
 }
 
 .site-nav a {
-  color: var(--text-muted);
+  position: relative;
+  color: var(--ink-2);
   text-decoration: none;
-  font-size: 0.925rem;
+  font-size: 0.9rem;
   font-weight: 500;
-  padding-block: 0.25rem;
+  padding: 0.35rem 0.15rem;
+  white-space: nowrap;
+  transition: color 180ms linear;
 }
-.site-nav a:hover { color: var(--text); }
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0.05rem;
+  height: 1.5px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 260ms var(--ease);
+}
+.site-nav a:hover { color: var(--ink); }
+.site-nav a[aria-current="true"] { color: var(--ink); }
+.site-nav a[aria-current="true"]::after { transform: scaleX(1); }
 
-@media (max-width: 46rem) {
-  .site-nav { display: none; }
+/* Nën tabletë nav-i bëhet rresht që rrëshqet, në vend që të zhduket */
+@media (max-width: 54rem) {
+  .site-header > .wrap { flex-wrap: wrap; row-gap: 0; min-height: 3.5rem; }
+  .site-nav {
+    order: 3;
+    width: calc(100% + var(--pad-x) * 2);
+    margin-inline: calc(var(--pad-x) * -1);
+    padding: 0 var(--pad-x) 0.6rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    border-top: 1px solid var(--line);
+    padding-top: 0.6rem;
+    gap: 1.1rem;
+  }
+  .site-nav::-webkit-scrollbar { display: none; }
 }
 
-.header-tools {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
+.header-tools { display: flex; align-items: center; gap: 0.4rem; }
 
-.icon-btn,
-.lang-switch {
+.icon-btn, .lang-switch {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.35rem;
-  min-height: 2.25rem;
+  min-height: 2.1rem;
   padding-inline: 0.7rem;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  background: var(--bg-raised);
-  color: var(--text-muted);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--ink-2);
   font: inherit;
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  font-weight: 500;
   text-decoration: none;
   cursor: pointer;
+  transition: color 160ms, border-color 160ms, background 160ms;
 }
-.icon-btn { min-width: 2.25rem; padding-inline: 0.5rem; }
-.icon-btn:hover,
-.lang-switch:hover { color: var(--text); border-color: var(--text-faint); }
-
-.icon-btn svg { width: 1.05rem; height: 1.05rem; }
+.icon-btn { min-width: 2.1rem; padding-inline: 0.45rem; }
+.icon-btn:hover, .lang-switch:hover {
+  color: var(--ink);
+  border-color: var(--ink-3);
+  background: var(--elev);
+}
+.icon-btn svg { width: 1rem; height: 1rem; }
 
 /* Ikona tregon ku do të të çojë klikimi: hënë në dritë, diell në errësirë. */
 :root[data-theme="dark"] .icon-moon,
@@ -269,319 +312,539 @@ main > section:first-child { border-top: 0; }
   :root:not([data-theme]) .icon-sun { display: none; }
 }
 
-/* ---------- Hero ---------- */
+/* Shiriti i progresit — pa JavaScript aty ku shfletuesi e mbështet */
+.progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(0);
+  z-index: 110;
+  pointer-events: none;
+}
+@supports (animation-timeline: scroll()) {
+  .progress {
+    animation: grow linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+@keyframes grow { to { transform: scaleX(1); } }
 
-.hero {
+/* ============================================================
+   4. Seksionet
+   ============================================================ */
+
+main > section {
+  padding-block: var(--gap-section);
+  scroll-margin-top: 5rem;
+}
+main > section + section { border-top: 1px solid var(--line); }
+
+.section-head {
   display: grid;
-  gap: clamp(1.75rem, 5vw, 3.5rem);
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: auto 1fr;
   align-items: center;
-  padding-block: clamp(2.5rem, 7vw, 5rem) clamp(3rem, 7vw, 5.5rem) !important;
+  gap: 0.6rem 1.25rem;
+  margin-bottom: clamp(2rem, 4.5vw, 3.5rem);
+}
+.section-head h2 { font-size: var(--t-h2); grid-column: 1; }
+.section-head .kicker { grid-column: 1; grid-row: 1; }
+.section-head h2 { grid-row: 2; }
+.section-head::after {
+  content: "";
+  grid-column: 2;
+  grid-row: 2;
+  height: 1px;
+  background: linear-gradient(90deg, var(--line-2), transparent);
 }
 
-@media (min-width: 52rem) {
-  .hero { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
-}
-
-.hero .eyebrow {
-  font-size: 0.8rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+.kicker {
+  font-family: var(--mono);
+  font-size: var(--t-label);
+  letter-spacing: 0.14em;
+  color: var(--accent);
   font-weight: 600;
-  color: var(--accent-text);
-  margin-bottom: 0.85rem;
+}
+
+/* ============================================================
+   5. Hero
+   ============================================================ */
+
+.hero { padding-block: clamp(3rem, 8vw, 7rem) clamp(2.5rem, 5vw, 4rem) !important; }
+
+.hero-inner {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4rem);
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+}
+@media (min-width: 56rem) {
+  .hero-inner { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--mono);
+  font-size: var(--t-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  margin-bottom: 1.25rem;
+}
+.eyebrow .dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent);
+  animation: pulse 2.8s var(--ease) infinite;
+}
+@keyframes pulse {
+  0%, 70%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 50%, transparent); }
+  35% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 0%, transparent); }
 }
 
 .hero h1 {
-  font-size: clamp(2.1rem, 1.3rem + 3.6vw, 3.5rem);
-  margin-bottom: 0.6rem;
+  font-size: var(--t-display);
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+  margin-bottom: 1.1rem;
+}
+.hero h1 .line { display: block; }
+.hero h1 .line + .line { color: var(--ink-2); }
+
+.role {
+  font-family: var(--mono);
+  font-size: clamp(0.8rem, 0.74rem + 0.3vw, 0.95rem);
+  letter-spacing: 0.02em;
+  color: var(--ink-2);
+  margin-bottom: 1.6rem;
 }
 
-.hero .role {
-  font-size: clamp(1.05rem, 1rem + 0.45vw, 1.3rem);
-  color: var(--text-muted);
-  font-weight: 500;
-  margin-bottom: 1.25rem;
+.lede {
+  max-width: 46ch;
+  color: var(--ink-2);
+  font-size: var(--t-lede);
+  line-height: 1.55;
+  margin-bottom: 2rem;
 }
 
-.hero .lede {
-  max-width: 48ch;
-  color: var(--text-muted);
-  margin-bottom: 1.75rem;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; }
 
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  padding-inline: 1.15rem;
-  border-radius: 999px;
+  gap: 0.55rem;
+  min-height: 2.9rem;
+  padding-inline: 1.35rem;
+  border-radius: var(--r-pill);
   border: 1px solid transparent;
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 0.925rem;
   text-decoration: none;
   cursor: pointer;
+  transition: transform 220ms var(--ease), box-shadow 220ms var(--ease),
+    background 180ms, border-color 180ms, color 180ms;
 }
+.btn:active { transform: translateY(1px); }
 
-/* Sfondi i butonit është --accent, i cili ndryshon me temën; teksti
-   merr të kundërtën e tij, që kontrasti të qëndrojë në të dyja rastet. */
 .btn-primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: var(--on-accent, #fff);
+  color: var(--accent-ink);
+  box-shadow: var(--shadow-2);
 }
-:root { --on-accent: #fff; }
-:root[data-theme="dark"] { --on-accent: #1a1510; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) { --on-accent: #1a1510; }
-}
-.btn-primary:hover { filter: brightness(1.08); }
+.btn-primary:hover { box-shadow: var(--shadow-3); transform: translateY(-2px); }
 
-.btn-ghost {
-  background: transparent;
-  border-color: var(--line-strong);
-  color: var(--text);
-}
-.btn-ghost:hover { border-color: var(--text-faint); background: var(--bg-raised); }
+.btn-ghost { border-color: var(--line-2); color: var(--ink); }
+.btn-ghost:hover { border-color: var(--ink-3); background: var(--elev); }
 
+.btn .arrow { transition: transform 260ms var(--ease); }
+.btn:hover .arrow { transform: translateX(3px); }
+
+/* Portreti */
+.hero-figure { position: relative; justify-self: center; width: 100%; max-width: 21rem; }
+.hero-figure::before {
+  content: "";
+  position: absolute;
+  inset: auto -8% -6% 10%;
+  height: 60%;
+  border-radius: var(--r-lg);
+  background: var(--accent-soft);
+  z-index: 0;
+}
 .portrait {
-  justify-self: center;
-  max-width: 17rem;
+  position: relative;
+  z-index: 1;
   width: 100%;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow);
-  background: var(--bg-sunken);
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  object-position: center top;
+  object-position: center 18%;
+  border-radius: var(--r-lg);
+  background: var(--elev);
+  box-shadow: var(--shadow-3);
 }
 
-/* ---------- Prose ---------- */
-
-.prose { max-width: var(--measure); }
-.prose p + p { margin-top: 1.1rem; }
-.prose p { color: var(--text-muted); }
-
-/* ---------- Timeline ---------- */
-
-.timeline {
+/* Shiriti i fakteve nën hero */
+.hero-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 1px;
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  overflow: hidden;
   list-style: none;
   padding: 0;
-  display: grid;
-  gap: 0;
 }
+.hero-meta li {
+  background: var(--bg);
+  padding: 1.1rem 1.25rem;
+  display: grid;
+  gap: 0.3rem;
+}
+.hero-meta dt, .hero-meta .k {
+  font-family: var(--mono);
+  font-size: var(--t-label);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.hero-meta .v { font-weight: 600; font-size: 0.925rem; line-height: 1.4; }
+
+/* ============================================================
+   6. Teksti i rrjedhshëm
+   ============================================================ */
+
+.prose { max-width: var(--measure); }
+.prose p { color: var(--ink-2); font-size: var(--t-lede); line-height: 1.6; }
+.prose p + p { margin-top: 1.2rem; }
+.prose strong { color: var(--ink); font-weight: 640; }
+
+/* ============================================================
+   7. Kronologjia
+   ============================================================ */
+
+.timeline { list-style: none; padding: 0; margin: 0; }
 
 .timeline > li {
+  position: relative;
   display: grid;
-  gap: 0.35rem 1.75rem;
   grid-template-columns: minmax(0, 1fr);
-  padding-block: 1.6rem;
-  border-top: 1px solid var(--line);
+  gap: 0.4rem;
+  padding: 0 0 2.5rem 1.75rem;
 }
-.timeline > li:first-child { border-top: 0; padding-top: 0; }
+.timeline > li:last-child { padding-bottom: 0; }
 
-@media (min-width: 46rem) {
-  .timeline > li { grid-template-columns: 10rem minmax(0, 1fr); }
+/* Vija vertikale dhe pika */
+.timeline > li::before {
+  content: "";
+  position: absolute;
+  left: 3.5px;
+  top: 0.75rem;
+  bottom: -0.75rem;
+  width: 1px;
+  background: var(--line-2);
+}
+.timeline > li:last-child::before { display: none; }
+.timeline > li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55rem;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--line-2);
+  transition: border-color 220ms, background 220ms;
+}
+.timeline > li:first-child::after { border-color: var(--accent); background: var(--accent); }
+
+@media (min-width: 50rem) {
+  .timeline > li {
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: 0.4rem 2.5rem;
+    padding-left: 0;
+  }
+  .timeline > li::before { left: calc(11rem + 1.25rem - 0.5px); }
+  .timeline > li::after { left: calc(11rem + 1.25rem - 5px); }
+  .timeline > li > div { padding-left: 2.5rem; }
 }
 
 .timeline .when {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text-faint);
+  font-family: var(--mono);
+  font-size: var(--t-label);
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+  padding-top: 0.3rem;
   font-variant-numeric: tabular-nums;
-  padding-top: 0.15rem;
+  text-transform: uppercase;
 }
 
-.timeline h3 {
-  font-size: 1.1rem;
-  margin-bottom: 0.1rem;
-}
+.timeline h3 { font-size: var(--t-h3); margin-bottom: 0.2rem; }
 
 .timeline .where {
-  font-size: 0.925rem;
-  color: var(--accent-text);
-  font-weight: 600;
-  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--accent);
+  font-weight: 620;
+  margin-bottom: 0.6rem;
 }
 
-.timeline p {
-  color: var(--text-muted);
-  font-size: 0.95rem;
-  max-width: 62ch;
-}
+.timeline p { color: var(--ink-2); font-size: 0.95rem; max-width: 58ch; }
 
-/* ---------- Cards ---------- */
+/* ============================================================
+   8. Kartat e projekteve
+   ============================================================ */
 
 .cards {
   list-style: none;
   padding: 0;
   display: grid;
-  gap: 1.25rem;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1.1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
 }
 
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  padding: clamp(1.25rem, 3vw, 1.6rem);
-  background: var(--bg-raised);
+  gap: 0.85rem;
+  padding: clamp(1.4rem, 3vw, 1.9rem);
+  background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-1);
+  overflow: hidden;
+  transition: transform 320ms var(--ease), box-shadow 320ms var(--ease),
+    border-color 320ms var(--ease);
 }
-
-.card h3 { font-size: 1.08rem; }
-
-.card p {
-  color: var(--text-muted);
-  font-size: 0.93rem;
-  margin: 0;
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 420ms var(--ease);
 }
+.card:hover,
+.card:focus-within {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-3);
+  border-color: var(--line-2);
+}
+.card:hover::before,
+.card:focus-within::before { transform: scaleX(1); }
 
-.card .card-foot { margin-top: auto; padding-top: 0.25rem; }
+.card h3 { font-size: var(--t-h3); }
+.card p { color: var(--ink-2); font-size: 0.925rem; margin: 0; }
 
 .tags {
   list-style: none;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.35rem;
+}
+.tags li {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.02em;
+  padding: 0.22rem 0.55rem;
+  border-radius: var(--r-sm);
+  background: var(--elev);
+  color: var(--ink-2);
+  border: 1px solid var(--line);
+  white-space: nowrap;
 }
 
-.tags li {
-  font-size: 0.76rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  padding: 0.2rem 0.55rem;
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent-text);
-  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
-}
+.card-foot { margin-top: auto; padding-top: 0.4rem; }
 
 .card-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  font-weight: 600;
+  gap: 0.4rem;
+  font-weight: 620;
   font-size: 0.9rem;
+  color: var(--accent);
+  text-decoration: none;
   overflow-wrap: anywhere;
 }
+.card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.card-link svg { transition: transform 260ms var(--ease); flex: none; }
+.card:hover .card-link svg { transform: translate(2px, -2px); }
 
-/* ---------- Skills & lists ---------- */
+/* ============================================================
+   9. Rrjetat e aftësive dhe arsimit
+   ============================================================ */
 
 .grid-2 {
   display: grid;
-  gap: clamp(1.5rem, 4vw, 2.5rem);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  overflow: hidden;
 }
+.grid-2 > * { background: var(--bg); padding: 1.35rem 1.5rem; }
 
 .skill-group h3 {
-  font-size: 0.8rem;
-  letter-spacing: 0.09em;
+  font-family: var(--mono);
+  font-size: var(--t-label);
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--text-faint);
-  margin-bottom: 0.7rem;
+  color: var(--ink-3);
+  font-weight: 500;
+  margin-bottom: 0.6rem;
 }
+.skill-group p { color: var(--ink); font-size: 0.925rem; line-height: 1.6; }
 
-.skill-group p {
-  color: var(--text-muted);
-  font-size: 0.95rem;
-}
-
-.plain-list {
-  list-style: none;
-  padding: 0;
+/* Blloqet e arsimit nuk janë qeliza rrjete */
+.plain-grid {
   display: grid;
-  gap: 0.45rem;
+  gap: clamp(1.75rem, 4vw, 3rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
 }
 
+.block-title {
+  font-size: var(--t-h3);
+  margin-bottom: 1.1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.block-title .when {
+  font-family: var(--mono);
+  font-size: var(--t-label);
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+  font-weight: 500;
+}
+
+.edu-item { padding-left: 0.9rem; border-left: 2px solid var(--line-2); }
+.edu-item + .edu-item { margin-top: 1.1rem; }
+.edu-item strong { display: block; color: var(--ink); font-weight: 640; }
+.edu-item span { font-size: var(--t-small); color: var(--ink-3); }
+
+.plain-list { list-style: none; padding: 0; display: grid; gap: 0.6rem; }
 .plain-list li {
-  color: var(--text-muted);
-  font-size: 0.95rem;
-  padding-left: 1.1rem;
+  color: var(--ink-2);
+  font-size: 0.925rem;
+  padding-left: 1.3rem;
   position: relative;
+  line-height: 1.5;
 }
-
 .plain-list li::before {
   content: "";
   position: absolute;
   left: 0;
-  top: 0.68em;
-  width: 0.35rem;
-  height: 0.35rem;
-  border-radius: 50%;
+  top: 0.58em;
+  width: 7px; height: 1.5px;
   background: var(--accent);
 }
 
-.edu-item + .edu-item { margin-top: 1.1rem; }
-.edu-item strong { display: block; color: var(--text); }
-.edu-item span { font-size: 0.9rem; color: var(--text-faint); }
+/* ============================================================
+   10. Kontakti
+   ============================================================ */
 
-/* ---------- Contact ---------- */
+.contact-lede { margin-bottom: clamp(1.75rem, 3vw, 2.5rem); }
 
 .contact-list {
   list-style: none;
   padding: 0;
   display: grid;
-  gap: 0.8rem;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 0;
+  border-top: 1px solid var(--line);
 }
+.contact-list li { border-bottom: 1px solid var(--line); }
 
 .contact-list a,
 .contact-list span {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.85rem 1rem;
-  background: var(--bg-raised);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  color: var(--text);
+  gap: 0.9rem;
+  padding: 1.1rem 0.25rem;
+  color: var(--ink);
   text-decoration: none;
-  font-size: 0.93rem;
-  font-weight: 500;
+  font-size: clamp(0.95rem, 0.9rem + 0.3vw, 1.1rem);
+  font-weight: 560;
   overflow-wrap: anywhere;
+  transition: padding-left 260ms var(--ease), color 180ms;
 }
-.contact-list a:hover { border-color: var(--text-faint); }
+.contact-list a:hover { padding-left: 0.85rem; color: var(--accent); }
 
-.contact-list svg {
-  width: 1.1rem;
-  height: 1.1rem;
+.contact-list svg:first-child {
+  width: 1.1rem; height: 1.1rem;
   flex: none;
-  color: var(--accent-text);
+  color: var(--ink-3);
+  transition: color 180ms;
 }
+.contact-list a:hover svg:first-child { color: var(--accent); }
 
-/* ---------- Footer ---------- */
+.contact-list .go {
+  margin-left: auto;
+  width: 1rem; height: 1rem;
+  flex: none;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 220ms, transform 260ms var(--ease);
+}
+.contact-list a:hover .go { opacity: 1; transform: translateX(0); }
+
+/* ============================================================
+   11. Fundi
+   ============================================================ */
 
 .site-footer {
   border-top: 1px solid var(--line);
-  padding-block: 2rem;
-  color: var(--text-faint);
-  font-size: 0.875rem;
+  padding-block: 2.5rem;
+  color: var(--ink-3);
+  font-size: var(--t-small);
 }
-
 .site-footer .wrap {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
+  gap: 0.6rem 1.5rem;
   justify-content: space-between;
   align-items: center;
 }
+.site-footer a { color: var(--ink-2); text-decoration: none; }
+.site-footer a:hover { color: var(--accent); }
 
-/* ---------- Print ---------- */
+/* ============================================================
+   12. Zbulimi gjatë rrëshqitjes
+   ============================================================ */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 620ms var(--ease), transform 620ms var(--ease);
+}
+.reveal.is-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* ============================================================
+   13. Printimi
+   ============================================================ */
 
 @media print {
-  .site-header, .site-footer, .skip-link, .hero-actions { display: none; }
+  .site-header, .site-footer, .skip-link, .hero-actions, .progress { display: none; }
   body { background: #fff; color: #000; }
-  main > section { border-top: 1px solid #ccc; padding-block: 1rem; }
+  main > section { padding-block: 1rem; border-top: 1px solid #ccc; }
+  .reveal { opacity: 1; transform: none; }
+  .card, .grid-2 > * { box-shadow: none; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.75em; color: #555; }
 }

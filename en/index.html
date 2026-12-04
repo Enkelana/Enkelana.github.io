@@ -16,8 +16,8 @@
 <meta property="og:description" content="Full-Stack Developer and Technology Expert in Tirana. C#, ASP.NET Core, React, TypeScript.">
 <meta property="og:image" content="../assets/enkelana-laci.jpg">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#fbfaf9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fcfcfb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0c0b" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88' font-family='system-ui,sans-serif' font-weight='600'>E</text></svg>">
 <link rel="stylesheet" href="../assets/style.css">
 <script>
@@ -30,6 +30,7 @@
 <body>
 
 <a class="skip-link" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
 
 <header class="site-header">
   <div class="wrap">
@@ -55,24 +56,38 @@
 
 <main id="main">
 
-  <section class="hero wrap" id="top" aria-labelledby="hero-title">
-    <div>
-      <p class="eyebrow">Tirana, Albania</p>
-      <h1 id="hero-title">Enkelana Laçi</h1>
-      <p class="role">Full-Stack Developer &middot; Technology Expert</p>
-      <p class="lede">
-        I build full-stack applications with C# and ASP.NET Core on the backend and
-        React with TypeScript on the frontend. I have developed and deployed to
-        production institutional platforms with real users — from requirements
-        analysis through architecture, automated testing and delivery.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#contact">Get in touch</a>
-        <a class="btn btn-ghost" href="#projects">See the projects</a>
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero-inner wrap">
+      <div>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Tirana, Albania</p>
+        <h1 id="hero-title"><span class="line">Enkelana</span> <span class="line">Laçi</span></h1>
+        <p class="role">Full-Stack Developer &middot; Technology Expert</p>
+        <p class="lede">
+          I build full-stack applications with C# and ASP.NET Core on the backend and
+          React with TypeScript on the frontend. I have developed and deployed to
+          production institutional platforms with real users — from requirements
+          analysis through architecture, automated testing and delivery.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">
+            Get in touch
+            <svg class="arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#projects">See the projects</a>
+        </div>
       </div>
+      <figure class="hero-figure">
+        <img class="portrait" src="../assets/enkelana-laci.jpg" width="360" height="450"
+             alt="Portrait of Enkelana Laçi">
+      </figure>
     </div>
-    <img class="portrait" src="../assets/enkelana-laci.jpg" width="360" height="450"
-         alt="Portrait of Enkelana Laçi">
+
+    <ul class="hero-meta wrap">
+      <li><span class="k">Focus</span><span class="v">C# · ASP.NET Core · React</span></li>
+      <li><span class="k">Education</span><span class="v">MSc Information Technology</span></li>
+      <li><span class="k">Languages</span><span class="v">Albanian · English C2</span></li>
+      <li><span class="k">In production</span><span class="v">Three platforms with real users</span></li>
+    </ul>
   </section>
 
   <section id="profile" class="wrap" aria-labelledby="profile-title">
@@ -307,9 +322,9 @@
       <p class="kicker">05</p>
       <h2 id="education-title">Education and certifications</h2>
     </div>
-    <div class="grid-2">
+    <div class="plain-grid">
       <div>
-        <h3 class="skill-group" style="font-size:1.05rem;margin-bottom:1rem;text-transform:none;letter-spacing:-0.01em;color:var(--text)">European University of Tirana <span style="color:var(--text-faint);font-weight:500">· 2017–2022</span></h3>
+        <h3 class="block-title">European University of Tirana <span class="when">2017–2022</span></h3>
         <div class="edu-item">
           <strong>Master of Science — Information Technology</strong>
           <span>Software Development track · GPA 9.00 / 10</span>
@@ -320,7 +335,7 @@
         </div>
       </div>
       <div>
-        <h3 class="skill-group" style="font-size:1.05rem;margin-bottom:1rem;text-transform:none;letter-spacing:-0.01em;color:var(--text)">Certifications and training</h3>
+        <h3 class="block-title">Certifications and training</h3>
         <ul class="plain-list">
           <li>AI and Digital Transformation in Government — Saïd Business School, University of Oxford (2026)</li>
           <li>C# .NET, 330 hours — SDA by Protik (2024)</li>
@@ -339,7 +354,7 @@
       <p class="kicker">06</p>
       <h2 id="contact-title">Contact</h2>
     </div>
-    <div class="prose" style="margin-bottom:1.75rem">
+    <div class="prose contact-lede">
       <p>Open to collaborations and new projects. Send an email or find me on LinkedIn.</p>
     </div>
     <ul class="contact-list">
@@ -347,18 +362,21 @@
         <a href="mailto:enkelanalaci@gmail.com">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
           enkelanalaci@gmail.com
+          <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
         </a>
       </li>
       <li>
         <a href="https://github.com/Enkelana" rel="noopener noreferrer" target="_blank">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.36 1.09 2.94.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
           github.com/Enkelana
+          <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
         </a>
       </li>
       <li>
         <a href="https://www.linkedin.com/in/enkelana-laci98" rel="noopener noreferrer" target="_blank">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.64h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.52 4.78 5.8V21h-4v-5.5c0-1.31-.02-3-1.9-3-1.9 0-2.2 1.43-2.2 2.9V21H9z"/></svg>
           LinkedIn
+          <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
         </a>
       </li>
       <li>

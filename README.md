@@ -14,7 +14,7 @@ index.html              faqja shqip
 en/index.html           faqja anglisht
 assets/
   style.css             një fletë stili për të dyja faqet
-  app.js                ndërrimi i temës (e ruan zgjedhjen në localStorage)
+  app.js                tema, scroll-spy, zbulimi gjatë rrëshqitjes
   enkelana-laci.jpg     portreti
 ```
 
@@ -22,8 +22,15 @@ assets/
 Aftësitë, Arsimi dhe Kontakti. Ndërruesi i gjuhës lart djathtas kalon mes `/` dhe `/en/`.
 
 Temat e ndritshme dhe të errëta vijnë nga `prefers-color-scheme`; butoni e mbivendos
-zgjedhjen e sistemit dhe e mban mend. Faqja funksionon edhe pa JavaScript — vetëm
-butoni i temës nuk vepron.
+zgjedhjen e sistemit dhe e mban mend në `localStorage`.
+
+**Faqja funksionon e plotë pa JavaScript.** Ai shton vetëm katër gjëra: butonin e temës,
+nënvizimin e seksionit aktiv te nav-i, shfaqjen graduale të blloqeve gjatë rrëshqitjes,
+dhe shiritin e progresit aty ku shfletuesi nuk e bën me `animation-timeline: scroll()`.
+Klasa `.reveal` vihet nga JavaScript-i, pra pa të asgjë nuk mbetet e fshehur.
+
+Lëvizjet respektojnë `prefers-reduced-motion`. Nën 54rem nav-i i seksioneve bëhet rresht
+që rrëshqet horizontalisht, në vend që të fshihet.
 
 ## Si e hap lokal
 
