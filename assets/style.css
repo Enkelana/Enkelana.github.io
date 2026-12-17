@@ -441,7 +441,7 @@ main > section + section { border-top: 1px solid var(--line); }
   align-items: end;
 }
 @media (min-width: 56rem) {
-  .hero-inner { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+  .hero-inner { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
 }
 
 .eyebrow {
@@ -527,7 +527,7 @@ main > section + section { border-top: 1px solid var(--line); }
 .btn:hover .arrow { transform: translateX(3px); }
 
 /* Portreti */
-.hero-figure { position: relative; justify-self: center; width: 100%; max-width: 21rem; }
+.hero-figure { position: relative; justify-self: center; width: 100%; max-width: 26rem; }
 .hero-figure::before {
   content: "";
   position: absolute;
