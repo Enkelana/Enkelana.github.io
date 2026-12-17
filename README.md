@@ -101,10 +101,14 @@ enkelana.al {
 - **Referencat nuk janë në faqe** — përmbanin email-in e një personi të tretë.
 - **Nuk ka menu mobile.** Nën 46rem nav-i i seksioneve fshihet; faqja mbetet një
   scroll i vetëm, pra nuk humbet asgjë.
-- **Linku i LinkedIn-it** është `linkedin.com/in/enkelana-laci98`, i konfirmuar.
-  URL-ja ashtu siç ishte shkruar te CV-ja (`enkelanalaçi98`) kthen 404: LinkedIn-i
-  i bën slug-et vetëm me ASCII, pra pa `ç`. Nëse CV-ja rishkruhet ndonjëherë, ky
-  është shkrimi i saktë.
+- **Linku i LinkedIn-it** është `linkedin.com/in/enkelana-laçi`, marrë nga vetë
+  profili (Public profile & URL) më 17.12.2026. Adresa `enkelana-laci98` kthen 404 —
+  LinkedIn-i i pranon slug-et me shkronja jo-ASCII, pra `ç`-ja qëndron. Te HTML-ja
+  shkruhet e enkoduar: `enkelana-la%C3%A7i`.
+- **Linku i dashboard-it të ministrisë u hoq.** Çonte te një faqe login-i: vizitorit
+  s'i shërben, dhe zbulon adresën e brendshme të sistemit.
+- **Përmbajtja u shkurtua** më 17.12.2026, me kërkesë: paragrafët e gjatë u bënë
+  një-dy rreshta. Burimi i saktësisë për datat e titujt është profili i LinkedIn-it.
 
 ## Licenca
 
