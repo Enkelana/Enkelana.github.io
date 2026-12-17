@@ -9,6 +9,17 @@
    ============================================================ */
 
 @font-face {
+  font-family: "Playfair Display";
+  src: url("fonts/playfair-display-var.woff2") format("woff2-variations"),
+       url("fonts/playfair-display-var.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+2000-206F, U+2122, U+2212;
+}
+
+@font-face {
   font-family: "Space Grotesk";
   src: url("fonts/space-grotesk-var.woff2") format("woff2-variations"),
        url("fonts/space-grotesk-var.woff2") format("woff2");
@@ -24,10 +35,11 @@
    ============================================================ */
 
 :root {
-  color-scheme: light dark;
+  color-scheme: dark light;
 
   /* Tipografia */
-  --display: "Space Grotesk", ui-sans-serif, system-ui, "Segoe UI", Roboto,
+  --display: "Playfair Display", ui-serif, Georgia, "Times New Roman", serif;
+  --ui: "Space Grotesk", ui-sans-serif, system-ui, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
   --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI Variable Text",
     "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -57,66 +69,79 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --dur: 480ms;
 
-  /* Ngjyrat — dritë */
-  --bg: #fcfcfb;
-  --surface: #ffffff;
-  --elev: #f4f3f1;
-  --ink: #111110;
-  --ink-2: #57544f;
-  --ink-3: #8a8681;
-  --line: #e7e4df;
-  --line-2: #d2cec8;
-  --accent: #c2410c;
-  --accent-ink: #ffffff;
-  --accent-soft: #fdf1e9;
-  --focus: #1d4ed8;
-  --shadow-1: 0 1px 2px rgb(17 17 16 / 5%);
-  --shadow-2: 0 2px 4px rgb(17 17 16 / 4%), 0 12px 28px -14px rgb(17 17 16 / 20%);
-  --shadow-3: 0 2px 6px rgb(17 17 16 / 6%), 0 24px 56px -22px rgb(17 17 16 / 28%);
+  /* Ngjyrat — errësirë, kumbull me rozo e ar. Kjo është e parazgjedhura. */
+  --bg: #150c16;
+  --bg-2: #1f0f20;
+  --surface: #221326;
+  --elev: #2c1831;
+  --ink: #fbf2f6;
+  --ink-2: #cbaebd;
+  --ink-3: #9a7a8d;
+  --line: #341f3b;
+  --line-2: #482c50;
+  --accent: #ff6fa5;
+  --accent-2: #e8c07d;
+  --accent-ink: #2a0a19;
+  --accent-soft: #2e1428;
+  --focus: #ffc2d8;
+  --glow: rgb(255 111 165 / 32%);
+  --glow-2: rgb(232 192 125 / 26%);
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 45%);
+  --shadow-2: 0 2px 4px rgb(0 0 0 / 40%), 0 14px 32px -16px rgb(0 0 0 / 75%);
+  --shadow-3: 0 2px 6px rgb(0 0 0 / 45%), 0 28px 64px -24px rgb(0 0 0 / 85%);
 }
 
-/* Ngjyrat — errësirë. Të njëjtat emra, që pjesa tjetër e fletës të mos dijë
-   fare për temën. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0c0c0b;
-    --surface: #151513;
-    --elev: #1d1c1a;
-    --ink: #f5f3f0;
-    --ink-2: #a9a39c;
-    --ink-3: #79736c;
-    --line: #262521;
-    --line-2: #37342f;
-    --accent: #fb923c;
-    --accent-ink: #1a1105;
-    --accent-soft: #241a12;
-    --focus: #8ab0ff;
-    --shadow-1: 0 1px 2px rgb(0 0 0 / 40%);
-    --shadow-2: 0 2px 4px rgb(0 0 0 / 40%), 0 12px 28px -14px rgb(0 0 0 / 70%);
-    --shadow-3: 0 2px 6px rgb(0 0 0 / 45%), 0 24px 56px -22px rgb(0 0 0 / 80%);
+/* Varianti i ndritshëm: e njëjta familje ngjyrash, krem me rozo e ar.
+   Të njëjtat emra, që pjesa tjetër e fletës të mos dijë fare për temën. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --bg: #fff8fa;
+    --bg-2: #fff1f5;
+    --surface: #ffffff;
+    --elev: #fff0f5;
+    --ink: #2a1322;
+    --ink-2: #6b4a5d;
+    --ink-3: #78596a;
+    --line: #f4dde6;
+    --line-2: #e8c7d4;
+    --accent: #c22a5f;
+    --accent-2: #8f6420;
+    --accent-ink: #ffffff;
+    --accent-soft: #ffeaf1;
+    --focus: #9b1f52;
+    --glow: rgb(214 56 111 / 20%);
+    --glow-2: rgb(169 118 42 / 16%);
+    --shadow-1: 0 1px 2px rgb(42 19 34 / 6%);
+    --shadow-2: 0 2px 4px rgb(42 19 34 / 5%), 0 12px 28px -14px rgb(42 19 34 / 22%);
+    --shadow-3: 0 2px 6px rgb(42 19 34 / 7%), 0 24px 56px -22px rgb(42 19 34 / 30%);
   }
 }
 
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #0c0c0b;
-  --surface: #151513;
-  --elev: #1d1c1a;
-  --ink: #f5f3f0;
-  --ink-2: #a9a39c;
-  --ink-3: #79736c;
-  --line: #262521;
-  --line-2: #37342f;
-  --accent: #fb923c;
-  --accent-ink: #1a1105;
-  --accent-soft: #241a12;
-  --focus: #8ab0ff;
-  --shadow-1: 0 1px 2px rgb(0 0 0 / 40%);
-  --shadow-2: 0 2px 4px rgb(0 0 0 / 40%), 0 12px 28px -14px rgb(0 0 0 / 70%);
-  --shadow-3: 0 2px 6px rgb(0 0 0 / 45%), 0 24px 56px -22px rgb(0 0 0 / 80%);
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #fff8fa;
+  --bg-2: #fff1f5;
+  --surface: #ffffff;
+  --elev: #fff0f5;
+  --ink: #2a1322;
+  --ink-2: #6b4a5d;
+  --ink-3: #78596a;
+  --line: #f4dde6;
+  --line-2: #e8c7d4;
+  --accent: #c22a5f;
+  --accent-2: #8f6420;
+  --accent-ink: #ffffff;
+  --accent-soft: #ffeaf1;
+  --focus: #9b1f52;
+  --glow: rgb(214 56 111 / 20%);
+  --glow-2: rgb(169 118 42 / 16%);
+  --shadow-1: 0 1px 2px rgb(42 19 34 / 6%);
+  --shadow-2: 0 2px 4px rgb(42 19 34 / 5%), 0 12px 28px -14px rgb(42 19 34 / 22%);
+  --shadow-3: 0 2px 6px rgb(42 19 34 / 7%), 0 24px 56px -22px rgb(42 19 34 / 30%);
 }
 
-:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 
 /* ============================================================
    2. Bazat
@@ -154,11 +179,19 @@ body {
 
 img { display: block; max-width: 100%; height: auto; }
 
-h1, h2, h3 {
+h1, h2 {
   font-family: var(--display);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.005em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+h3 {
+  font-family: var(--ui);
+  line-height: 1.25;
+  letter-spacing: -0.012em;
+  font-weight: 620;
   text-wrap: balance;
 }
 
@@ -230,7 +263,7 @@ a { color: inherit; }
 }
 
 .brand {
-  font-family: var(--display);
+  font-family: var(--ui);
   font-weight: 650;
   letter-spacing: -0.02em;
   text-decoration: none;
@@ -430,13 +463,20 @@ main > section + section { border-top: 1px solid var(--line); }
 
 .hero h1 {
   font-size: var(--t-display);
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-weight: 560;
+  letter-spacing: -0.012em;
   line-height: 0.92;
   margin-bottom: 1.1rem;
 }
 .hero h1 .line { display: block; }
-.hero h1 .line + .line { color: var(--ink-2); }
+.hero h1 .line + .line {
+  color: transparent;
+  background: linear-gradient(100deg, var(--accent) 0%, var(--accent-2) 70%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  font-style: italic;
+  font-weight: 500;
+}
 
 .role {
   font-family: var(--mono);
@@ -826,3 +866,149 @@ main > section + section { border-top: 1px solid var(--line); }
   .card, .grid-2 > * { box-shadow: none; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.75em; color: #555; }
 }
+
+
+/* ============================================================
+   14. Dekori
+   Dy shtresa pas gjithçkaje: njolla ngjyre që marrin frymë, dhe një
+   rrjetë grërrimesh e vizatuar në canvas. Të dyja aria-hidden, të dyja
+   bien me prefers-reduced-motion.
+   ============================================================ */
+
+.decor {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.decor .blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.55;
+  animation: drift 26s var(--ease) infinite alternate;
+}
+.decor .blob:nth-child(1) {
+  width: 46vmax; height: 46vmax;
+  top: -14vmax; left: -10vmax;
+  background: radial-gradient(circle, var(--glow), transparent 68%);
+}
+.decor .blob:nth-child(2) {
+  width: 38vmax; height: 38vmax;
+  top: 32vmax; right: -12vmax;
+  background: radial-gradient(circle, var(--glow-2), transparent 68%);
+  animation-duration: 34s;
+  animation-direction: alternate-reverse;
+}
+.decor .blob:nth-child(3) {
+  width: 32vmax; height: 32vmax;
+  bottom: -12vmax; left: 24vw;
+  background: radial-gradient(circle, var(--glow), transparent 70%);
+  animation-duration: 30s;
+  animation-delay: -8s;
+}
+
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(4vw, 5vh, 0) scale(1.12); }
+}
+
+#sparkles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.75;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .decor .blob { animation: none; }
+  #sparkles { display: none; }
+}
+
+/* Portreti: unazë ari, shkëlqim rozo, dhe katër qoshe si kornizë. */
+.hero-figure { position: relative; }
+
+.hero-figure::before {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border-radius: calc(var(--r-lg) + 14px);
+  background: linear-gradient(140deg, var(--accent), var(--accent-2) 55%, transparent 85%);
+  opacity: 0.5;
+  filter: blur(18px);
+  z-index: -1;
+}
+
+.portrait {
+  border-radius: var(--r-lg);
+  border: 1px solid color-mix(in srgb, var(--accent-2) 55%, transparent);
+  box-shadow: var(--shadow-3), 0 0 0 6px color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.hero-figure .corner {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--accent-2);
+  opacity: 0.85;
+}
+.hero-figure .corner.tl { top: -10px; left: -10px; border-right: 0; border-bottom: 0; border-top-left-radius: 10px; }
+.hero-figure .corner.tr { top: -10px; right: -10px; border-left: 0; border-bottom: 0; border-top-right-radius: 10px; }
+.hero-figure .corner.bl { bottom: -10px; left: -10px; border-right: 0; border-top: 0; border-bottom-left-radius: 10px; }
+.hero-figure .corner.br { bottom: -10px; right: -10px; border-left: 0; border-top: 0; border-bottom-right-radius: 10px; }
+
+/* Shifrat e mëdha nën hero */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+.stats .n {
+  display: block;
+  font-family: var(--display);
+  font-size: clamp(2rem, 1.2rem + 2.6vw, 3.25rem);
+  line-height: 1;
+  font-weight: 560;
+  color: transparent;
+  background: linear-gradient(120deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.stats .t {
+  display: block;
+  margin-top: 0.5rem;
+  font-family: var(--mono);
+  font-size: var(--t-label);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* Kartat marrin një buzë që ndizet */
+.card { position: relative; }
+.card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity var(--dur) var(--ease);
+  pointer-events: none;
+}
+.card:hover::after, .card:focus-within::after { opacity: 0.8; }
+
+/* Titujt e seksioneve: numri si shenjë ari */
+.kicker { color: var(--accent-2); }

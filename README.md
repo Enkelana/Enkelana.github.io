@@ -15,7 +15,7 @@ en/index.html           faqja anglisht
 assets/
   style.css             një fletë stili për të dyja faqet
   app.js                tema, scroll-spy, zbulimi gjatë rrëshqitjes
-  fonts/                Space Grotesk (vetëm titujt) + licenca OFL
+  fonts/                Playfair Display + Space Grotesk, me licencat OFL
   enkelana-laci.jpg     portreti
 ```
 
@@ -33,14 +33,30 @@ Klasa `.reveal` vihet nga JavaScript-i, pra pa të asgjë nuk mbetet e fshehur.
 Lëvizjet respektojnë `prefers-reduced-motion`. Nën 54rem nav-i i seksioneve bëhet rresht
 që rrëshqet horizontalisht, në vend që të fshihet.
 
-## Fonti
+## Pamja
 
-Titujt dhe emri janë me **Space Grotesk** (licencë OFL, `assets/fonts/OFL.txt`) — një
-skedar variabël woff2, 22 KB, nënbashkësia latine, që mbulon `ë`, `ç`, `Ë`, `Ç`.
-Trupi i tekstit mbetet font sistemi, pra faqja lexohet para se fonti të mbërrijë.
+Paleta është kumbull me rozo e ar. **Tema e errët është e parazgjedhura**; varianti i
+ndritshëm është e njëjta familje ngjyrash mbi krem. Të dyja kalojnë 4.5:1 te çdo tekst —
+kontrasti u mat në shfletues, jo me sy.
 
-Skedari rri brenda repo-s, nuk merret nga Google Fonts: ashtu vizitorët nuk i
-njoftojnë një server të tretë se e hapën faqen.
+Dekori është në tri shtresa, të gjitha `aria-hidden`:
+
+- **njollat** — tri rrathë me `filter: blur`, që lëvizin ngadalë me `@keyframes`
+- **shkëndijat** — një `<canvas>` me deri në 70 pika; ndalon kur skeda shkon në prapavijë
+- **korniza e portretit** — unazë ari, shkëlqim rozo dhe katër qoshe
+
+Me `prefers-reduced-motion` njollat ngrijnë dhe canvas-i fshihet fare.
+
+## Fontet
+
+Të dy brenda repo-s, jo nga Google Fonts: ashtu vizitorët nuk i njoftojnë një server
+të tretë se e hapën faqen. Licencat janë pranë tyre, te `assets/fonts/`.
+
+- **Playfair Display** (serif) — emri dhe titujt e seksioneve, 38 KB
+- **Space Grotesk** — nëntitujt dhe koka e faqes, 22 KB
+
+Të dy janë variabël, nënbashkësia latine, që mbulon `ë`, `ç`, `Ë`, `Ç`. Trupi i tekstit
+mbetet font sistemi, pra faqja lexohet para se fontet të mbërrijnë.
 
 ## Si e hap lokal
 

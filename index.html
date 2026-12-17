@@ -19,9 +19,10 @@
 <meta property="og:image" content="https://enkelana.github.io/assets/enkelana-laci.jpg">
 <meta property="og:image:alt" content="Portret i Enkelana Laçit">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#fcfcfb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0c0c0b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fff8fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#150c16" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88' font-family='system-ui,sans-serif' font-weight='600'>E</text></svg>">
+<link rel="preload" href="assets/fonts/playfair-display-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/space-grotesk-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 <script>
@@ -35,6 +36,11 @@
 <body>
 
 <a class="skip-link" href="#main">Kalo te përmbajtja</a>
+<div class="decor" aria-hidden="true">
+  <span class="blob"></span><span class="blob"></span><span class="blob"></span>
+  <canvas id="sparkles"></canvas>
+</div>
+
 <div class="progress" aria-hidden="true"></div>
 
 <header class="site-header">
@@ -77,9 +83,18 @@
       <figure class="hero-figure">
         <img class="portrait" src="assets/enkelana-laci.jpg" width="360" height="450"
              alt="Portret i Enkelana Laçit">
+        <span class="corner tl" aria-hidden="true"></span>
+        <span class="corner tr" aria-hidden="true"></span>
+        <span class="corner bl" aria-hidden="true"></span>
+        <span class="corner br" aria-hidden="true"></span>
       </figure>
     </div>
 
+    <ul class="stats wrap" aria-label="Në shifra">
+      <li><span class="n">3</span><span class="t">Platforma në prodhim</span></li>
+      <li><span class="n">5+</span><span class="t">Vite duke ndërtuar</span></li>
+      <li><span class="n">7</span><span class="t">Certifikime</span></li>
+    </ul>
   </section>
 
   <section id="eksperienca" class="wrap" aria-labelledby="eksperienca-title">

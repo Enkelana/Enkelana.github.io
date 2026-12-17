@@ -115,7 +115,7 @@
     if (reduced.matches || !("IntersectionObserver" in window)) return;
 
     var targets = document.querySelectorAll(
-      ".section-head, .timeline > li, .cards > li, .grid-2 > *, " +
+      ".section-head, .timeline > li, .cards > li, .grid-2 > *, .stats > li, " +
       ".plain-grid > *, .contact-list"
     );
     if (!targets.length) return;
@@ -163,6 +163,83 @@
     update();
   }
 
+  /* ---------- Shkëndijat në sfond ---------- */
+
+  function wireSparkles() {
+    var cv = document.getElementById("sparkles");
+    if (!cv || reduced.matches) return;
+
+    var ctx = cv.getContext("2d");
+    if (!ctx) return;
+
+    var dots = [];
+    var raf = null;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    function accent() {
+      var c = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
+      return c || "#ff6fa5";
+    }
+
+    function size() {
+      cv.width = Math.floor(cv.clientWidth * dpr);
+      cv.height = Math.floor(cv.clientHeight * dpr);
+      // Sa më e gjerë faqja, aq më shumë grërrime — por me tavan.
+      var n = Math.min(70, Math.round((cv.clientWidth * cv.clientHeight) / 22000));
+      dots = [];
+      for (var i = 0; i < n; i++) {
+        dots.push({
+          x: Math.random() * cv.width,
+          y: Math.random() * cv.height,
+          r: (Math.random() * 1.4 + 0.5) * dpr,
+          a: Math.random() * 0.5 + 0.2,
+          vy: (Math.random() * 0.22 + 0.06) * dpr,
+          tw: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
+    function frame() {
+      var col = accent();
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      for (var i = 0; i < dots.length; i++) {
+        var d = dots[i];
+        d.y -= d.vy;
+        d.tw += 0.02;
+        if (d.y < -4) { d.y = cv.height + 4; d.x = Math.random() * cv.width; }
+        ctx.globalAlpha = d.a * (0.55 + 0.45 * Math.sin(d.tw));
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      raf = window.requestAnimationFrame(frame);
+    }
+
+    function start() { if (raf === null) frame(); }
+    function stop() { if (raf !== null) { window.cancelAnimationFrame(raf); raf = null; } }
+
+    size();
+    start();
+
+    var t = null;
+    window.addEventListener("resize", function () {
+      window.clearTimeout(t);
+      t = window.setTimeout(size, 200);
+    }, { passive: true });
+
+    // Mos u rrotullo kot kur skeda rri në prapavijë.
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) stop(); else start();
+    });
+
+    reduced.addEventListener("change", function () {
+      if (reduced.matches) { stop(); ctx.clearRect(0, 0, cv.width, cv.height); }
+      else start();
+    });
+  }
+
   /* ---------- Nisja ---------- */
 
   function init() {
@@ -171,6 +248,7 @@
     wireScrollSpy();
     wireReveal();
     wireProgress();
+    wireSparkles();
   }
 
   if (document.readyState === "loading") {
