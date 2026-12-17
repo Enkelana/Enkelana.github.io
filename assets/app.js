@@ -115,7 +115,7 @@
     if (reduced.matches || !("IntersectionObserver" in window)) return;
 
     var targets = document.querySelectorAll(
-      ".section-head, .prose, .timeline > li, .cards > li, .grid-2 > *, " +
+      ".section-head, .timeline > li, .cards > li, .grid-2 > *, " +
       ".plain-grid > *, .contact-list"
     );
     if (!targets.length) return;

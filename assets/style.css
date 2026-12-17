@@ -503,17 +503,6 @@ main > section + section { border-top: 1px solid var(--line); }
   box-shadow: var(--shadow-3);
 }
 
-/* Shiriti i fakteve nën hero */
-
-/* ============================================================
-   6. Teksti i rrjedhshëm
-   ============================================================ */
-
-.prose { max-width: var(--measure); }
-.prose p { color: var(--ink-2); font-size: var(--t-lede); line-height: 1.6; }
-.prose p + p { margin-top: 1.2rem; }
-.prose strong { color: var(--ink); font-weight: 640; }
-
 /* ============================================================
    7. Kronologjia
    ============================================================ */
