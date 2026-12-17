@@ -207,6 +207,11 @@ async function draw() {
 draw();
 
 window.saveCard = async function () {
+  /* Pa kete pritje karta ruhet gjysmake: sfondi pa tekst e pa portret. */
+  for (let i = 0; i < 80 && !window.__ready; i++) {
+    await new Promise(function (r) { setTimeout(r, 250); });
+  }
+  if (!window.__ready) throw new Error("Vizatimi s'mbaroi — karta nuk u ruajt.");
   const cv = document.getElementById("c");
   const blob = await new Promise(r => cv.toBlob(r, "image/jpeg", 0.92));
   const res = await fetch("/save?name=" + (LANG === "en" ? "card-en" : "card"), { method: "POST", body: blob });
