@@ -17,8 +17,9 @@ assets/
   app.js                tema, scroll-spy, zbulimi gjatë rrëshqitjes
   fonts/                Playfair Display + Space Grotesk, me licencat OFL
   enkelana-laci.jpg     portreti
-  card.jpg              karta 1200×630 që del kur ndahet linku
-tools/card.html         e vizaton atë kartë (mjet, jo pjesë e faqes)
+  card.jpg              karta 1200×630 që del kur ndahet linku shqip
+  card-en.jpg           e njëjta kartë, anglisht
+tools/card.html         i vizaton ato karta (mjet, jo pjesë e faqes)
 ```
 
 Çdo faqe është një dokument i vetëm me seksione: Eksperienca, Projektet, Aftësitë,
@@ -58,8 +59,11 @@ Kur linku ndahet në LinkedIn, Facebook ose kudo tjetër, del `assets/card.jpg` 
 E deklarojnë `og:image` me `og:image:width`/`height`, dhe `twitter:card` me vlerën
 `summary_large_image`, që të dalë e plotë e jo si katror i vogël.
 
-Për ta ribërë: nis serverin lokal, hap `/tools/card.html`, dhe në konsolë thirr
-`saveCard()` — e vizaton në `<canvas>` dhe e dërgon te serveri. Serveri që e ruan
+Secila gjuhë ka kartën e vet: faqja shqip tregon te `card.jpg`, ajo anglisht te
+`card-en.jpg`.
+
+Për ta ribërë: nis serverin lokal, hap `/tools/card.html` (ose `?lang=en`), dhe në
+konsolë thirr `saveCard()` — e vizaton në `<canvas>` dhe e dërgon te serveri. Serveri që e ruan
 nuk është pjesë e repo-s; një server i thjeshtë statik mjafton për ta parë, por jo
 për ta ruajtur. Më e shpejtë: hap faqen, kliko me të djathtën mbi kanavacë dhe
 ruaje si imazh.

@@ -25,6 +25,12 @@
 <script>
 /* Vizaton kartën e ndarjes: të njëjtat ngjyra e fonte si faqja.
    Nuk shkon në prodhim — mbetet mjet, dhe del nga repo-ja pasi PNG-ja të ruhet. */
+const LANG = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "sq";
+const T = {
+  sq: { place: "TIRANË, SHQIPËRI", role: "Inxhiniere Softueri  ·  Eksperte Teknologjie" },
+  en: { place: "TIRANA, ALBANIA",  role: "Software Engineer  ·  Technology Expert" },
+}[LANG];
+
 const PINK = "#ff6fa5";
 const GOLD = "#e8c07d";
 const INK  = "#fbf2f6";
@@ -162,7 +168,7 @@ async function draw() {
   ctx.font = '500 22px "Space Grotesk", monospace';
   ctx.fillStyle = MUTE;
   ctx.letterSpacing = "3px";
-  ctx.fillText("TIRANË, SHQIPËRI", L + 26, 144);
+  ctx.fillText(T.place, L + 26, 144);
   ctx.letterSpacing = "0px";
 
   ctx.font = '560 104px "Playfair Display", serif';
@@ -179,14 +185,15 @@ async function draw() {
   ctx.font = '500 25px "Space Grotesk", monospace';
   ctx.fillStyle = MUTE;
   ctx.letterSpacing = "1px";
-  ctx.fillText("Software Engineer  ·  Eksperte Teknologjie", L, 440);
+  ctx.fillText(T.role, L, 440);
+  const roleW = ctx.measureText(T.role).width;
 
   /* Vija ndarëse dhe adresa */
   ctx.strokeStyle = "rgba(255,111,165,0.35)";
   ctx.lineWidth = 1;
   ctx.beginPath();
   ctx.moveTo(L, 486);
-  ctx.lineTo(L + 430, 486);
+  ctx.lineTo(L + Math.max(roleW, 300), 486);
   ctx.stroke();
 
   ctx.font = '600 24px "Space Grotesk", monospace';
@@ -202,7 +209,7 @@ draw();
 window.saveCard = async function () {
   const cv = document.getElementById("c");
   const blob = await new Promise(r => cv.toBlob(r, "image/jpeg", 0.92));
-  const res = await fetch("/save", { method: "POST", body: blob });
+  const res = await fetch("/save?name=" + (LANG === "en" ? "card-en" : "card"), { method: "POST", body: blob });
   return (await res.text()) + " bajt";
 };
 </script>
