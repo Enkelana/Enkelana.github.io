@@ -775,22 +775,49 @@ main > section + section { border-top: 1px solid var(--line); }
 .edu-item strong { display: block; color: var(--ink); font-weight: 640; }
 .edu-item span { font-size: var(--t-small); color: var(--ink-3); }
 
-.plain-list { list-style: none; padding: 0; display: grid; gap: 0.6rem; }
-.plain-list li {
-  color: var(--ink-2);
-  font-size: 0.925rem;
-  padding-left: 1.3rem;
+/* Certifikatat: titulli, lëshuesi, dhe lidhja që e vërteton */
+.cert-list { list-style: none; padding: 0; display: grid; gap: 0.85rem; }
+.cert-list > li {
   position: relative;
-  line-height: 1.5;
+  padding-left: 1.3rem;
+  line-height: 1.45;
 }
-.plain-list li::before {
+.cert-list > li::before {
   content: "";
   position: absolute;
   left: 0;
-  top: 0.58em;
+  top: 0.62em;
   width: 7px; height: 1.5px;
   background: var(--accent);
 }
+.cert-list strong {
+  display: block;
+  font-weight: 620;
+  font-size: 0.925rem;
+  color: var(--ink);
+}
+.cert-meta {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-3);
+  margin-top: 0.15rem;
+}
+.cert-foot { display: flex; flex-wrap: wrap; gap: 0.1rem 1rem; }
+.cert-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.3rem;
+  font-weight: 620;
+  font-size: 0.82rem;
+  color: var(--accent);
+  text-decoration: none;
+}
+.cert-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.cert-link svg { transition: transform 260ms var(--ease); flex: none; }
+.cert-link:hover svg { transform: translate(2px, -2px); }
 
 /* ============================================================
    10. Kontakti
