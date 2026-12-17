@@ -819,6 +819,22 @@ main > section + section { border-top: 1px solid var(--line); }
 .cert-link svg { transition: transform 260ms var(--ease); flex: none; }
 .cert-link:hover svg { transform: translate(2px, -2px); }
 
+/* Karta e faqes, pak para kontaktit */
+.site-card {
+  margin-block: clamp(2.5rem, 6vw, 4rem);
+  display: flex;
+  justify-content: center;
+}
+.site-card img {
+  display: block;
+  width: 100%;
+  max-width: 44rem;
+  height: auto;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--line-2);
+  box-shadow: var(--shadow-3);
+}
+
 /* ============================================================
    10. Kontakti
    ============================================================ */
