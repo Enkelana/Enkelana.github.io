@@ -116,7 +116,7 @@
 
     var targets = document.querySelectorAll(
       ".section-head, .timeline > li, .cards > li, .grid-2 > *, .stats > li, " +
-      ".plain-grid > *, .contact-list"
+      ".plain-grid > *, .media-list > li, .contact-list"
     );
     if (!targets.length) return;
 

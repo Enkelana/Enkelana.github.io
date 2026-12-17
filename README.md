@@ -23,7 +23,7 @@ tools/card.html         i vizaton ato karta (mjet, jo pjesë e faqes)
 ```
 
 Çdo faqe është një dokument i vetëm me seksione: Eksperienca, Projektet, Aftësitë,
-Arsimi dhe Kontakti. Ndërruesi i gjuhës lart djathtas kalon mes `/` dhe `/en/`.
+Arsimi, Media dhe Kontakti. Ndërruesi i gjuhës lart djathtas kalon mes `/` dhe `/en/`.
 
 Temat e ndritshme dhe të errëta vijnë nga `prefers-color-scheme`; butoni e mbivendos
 zgjedhjen e sistemit dhe e mban mend në `localStorage`.
