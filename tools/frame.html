@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="sq"><head><meta charset="utf-8"><title>Korniza nga videoja</title>
+<style>body{margin:0;background:#111;color:#fff;font:14px system-ui;padding:12px}img{width:480px;display:block;border-radius:8px}</style>
+</head><body>
+<div id="out">duke punuar…</div>
+<script>
+/* Merr një kornizë nga videoja e programit dhe e ruan si pamje 960×540.
+   Mjet i njëhershëm; pret ../assets/media/raw/reel.mp4 */
+const T = parseFloat(new URLSearchParams(location.search).get("t") || "11.75");
+(async function () {
+  const v = document.createElement("video");
+  v.src = "../assets/media/raw/reel.mp4";
+  v.muted = true;
+  v.preload = "auto";
+  await new Promise(function (r) { v.onloadedmetadata = r; v.onerror = r; });
+  /* Dy herë: hera e parë mund të bjerë te korniza kyçe më e afërt */
+  for (var i = 0; i < 2; i++) {
+    v.currentTime = T;
+    await new Promise(function (r) { v.onseeked = r; });
+    await new Promise(function (r) { setTimeout(r, 400); });
+  }
+
+  const cv = document.createElement("canvas");
+  cv.width = 960; cv.height = 540;
+  const ctx = cv.getContext("2d");
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(v, 0, 0, 960, 540);
+
+  const blob = await new Promise(function (r) { cv.toBlob(r, "image/jpeg", 0.82); });
+  const res = await fetch("/save?name=media/hapderen", { method: "POST", body: blob });
+  const size = await res.text();
+
+  const out = document.getElementById("out");
+  out.textContent = "burimi " + v.videoWidth + "×" + v.videoHeight + " @ " + T + "s → 960×540, " + Math.round(size / 1024) + " KB";
+  const im = new Image(); im.src = cv.toDataURL("image/jpeg", 0.82);
+  out.appendChild(im);
+})();
+</script></body></html>
