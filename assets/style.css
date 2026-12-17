@@ -1068,7 +1068,12 @@ main > section + section { border-top: 1px solid var(--line); }
   font-size: 0.95rem;
 }
 
-.media-foot { margin-top: 0.55rem; }
+.media-foot {
+  margin-top: 0.55rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+}
 
 .media-link {
   display: inline-flex;
