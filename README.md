@@ -42,7 +42,9 @@ kontrasti u mat në shfletues, jo me sy.
 Dekori është në tri shtresa, të gjitha `aria-hidden`:
 
 - **njollat** — tri rrathë me `filter: blur`, që lëvizin ngadalë me `@keyframes`
-- **shkëndijat** — një `<canvas>` me deri në 70 pika; ndalon kur skeda shkon në prapavijë
+- **gjurmët e qarkut** — një `<canvas>` me deri në 18 pista me kënde të drejta; mbi
+  secilën rrëshqet një dritë dhe nyjet ndizen kur ajo kalon. Ndalon kur skeda shkon
+  në prapavijë; ngjyrat lexohen nga tokenat, pra ndjekin temën vetë
 - **korniza e portretit** — unazë ari, shkëlqim rozo dhe katër qoshe
 
 Me `prefers-reduced-motion` njollat ngrijnë dhe canvas-i fshihet fare.

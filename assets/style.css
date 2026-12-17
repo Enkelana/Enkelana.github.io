@@ -915,7 +915,7 @@ main > section + section { border-top: 1px solid var(--line); }
   to   { transform: translate3d(4vw, 5vh, 0) scale(1.12); }
 }
 
-#sparkles {
+#circuit {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -925,7 +925,7 @@ main > section + section { border-top: 1px solid var(--line); }
 
 @media (prefers-reduced-motion: reduce) {
   .decor .blob { animation: none; }
-  #sparkles { display: none; }
+  #circuit { display: none; }
 }
 
 /* Portreti: unazë ari, shkëlqim rozo, dhe katër qoshe si kornizë. */
