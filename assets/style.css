@@ -633,11 +633,12 @@ main > section + section { border-top: 1px solid var(--line); }
 }
 
 .card {
+  --pad: clamp(1.4rem, 3vw, 1.9rem);
   position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
-  padding: clamp(1.4rem, 3vw, 1.9rem);
+  padding: var(--pad);
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r-lg);
@@ -664,6 +665,19 @@ main > section + section { border-top: 1px solid var(--line); }
 }
 .card:hover::before,
 .card:focus-within::before { transform: scaleX(1); }
+
+/* Pamja e platformës, e lidhur me buzët e kartës */
+.card-shot {
+  display: block;
+  width: calc(100% + var(--pad) * 2);
+  height: auto;
+  margin: calc(var(--pad) * -1) calc(var(--pad) * -1) 0;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top center;
+  border-bottom: 1px solid var(--line);
+  background: var(--elev);
+}
 
 .card h3 { font-size: var(--t-h3); }
 .card p { color: var(--ink-2); font-size: 0.925rem; margin: 0; }
