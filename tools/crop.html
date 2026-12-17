@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="sq"><head><meta charset="utf-8"><title>Prerja e pamjes</title>
+<style>body{background:#111;color:#fff;font:14px system-ui;padding:14px}img{max-width:560px;display:block;border-radius:8px;margin-top:8px}</style>
+</head><body><div id="s">duke punuar…</div>
+<script>
+/* Pret këndin e sipërm-majtë të një pamjeje dhe e ruan si 960×540.
+   Mjet: pret ../assets/media/raw/shot.jpg */
+(async function () {
+  const q = new URLSearchParams(location.search);
+  const sw = parseInt(q.get("sw") || "800", 10);
+  const sh = parseInt(q.get("sh") || "450", 10);
+  const name = (q.get("name") || "podkasti").replace(/[^a-z0-9-]/gi, "");
+
+  const img = new Image();
+  img.src = "../assets/media/raw/shot.jpg";
+  await img.decode();
+
+  const cv = document.createElement("canvas");
+  cv.width = 960; cv.height = 540;
+  const ctx = cv.getContext("2d");
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(img, 0, 0, sw, sh, 0, 0, 960, 540);
+
+  const blob = await new Promise(function (r) { cv.toBlob(r, "image/jpeg", 0.86); });
+  const res = await fetch("/save?name=media/" + name, { method: "POST", body: blob });
+  const size = await res.text();
+
+  document.getElementById("s").textContent =
+    "burimi " + img.width + "×" + img.height + ", prerje " + sw + "×" + sh + " → 960×540, " + Math.round(size / 1024) + " KB";
+  const im = new Image(); im.src = cv.toDataURL("image/jpeg", 0.86); document.body.appendChild(im);
+})();
+</script></body></html>
