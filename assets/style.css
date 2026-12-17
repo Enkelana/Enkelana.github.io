@@ -1026,8 +1026,14 @@ main > section + section { border-top: 1px solid var(--line); }
 .media-list {
   list-style: none;
   display: grid;
-  gap: clamp(1.3rem, 2.4vw, 1.9rem);
-  max-width: 62ch;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.4rem, 3vw, 2.4rem);
+  align-items: start;
+}
+
+/* Nën tabletë një zër për rresht */
+@media (max-width: 52rem) {
+  .media-list { grid-template-columns: 1fr; max-width: 62ch; }
 }
 
 .media-list > li {
@@ -1071,7 +1077,6 @@ main > section + section { border-top: 1px solid var(--line); }
 .media-shot {
   display: block;
   width: 100%;
-  max-width: 30rem;
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
