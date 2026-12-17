@@ -511,23 +511,31 @@ main > section + section { border-top: 1px solid var(--line); }
 }
 
 /* Shiriti i fakteve nën hero */
+/* Rresht i vetëm me pika, jo qeliza: katër zëra në një rrjetë tresh linin
+   një qelizë bosh, dhe kutia peshonte më shumë se vetë fakti. */
 .hero-meta {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-  gap: 1px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem 1.5rem;
   margin-top: clamp(2.5rem, 6vw, 4.5rem);
-  background: var(--line);
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  overflow: hidden;
+  padding: 1.15rem 0 0;
+  border-top: 1px solid var(--line);
   list-style: none;
-  padding: 0;
 }
 .hero-meta li {
-  background: var(--bg);
-  padding: 1.1rem 1.25rem;
-  display: grid;
-  gap: 0.3rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.hero-meta li::before {
+  content: "";
+  flex: none;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translateY(-0.2em);
 }
 .hero-meta dt, .hero-meta .k {
   font-family: var(--mono);
@@ -536,7 +544,7 @@ main > section + section { border-top: 1px solid var(--line); }
   text-transform: uppercase;
   color: var(--ink-3);
 }
-.hero-meta .v { font-weight: 600; font-size: 0.925rem; line-height: 1.4; }
+.hero-meta .v { font-weight: 600; font-size: 0.925rem; line-height: 1.4; color: var(--ink); }
 
 /* ============================================================
    6. Teksti i rrjedhshëm
@@ -780,7 +788,6 @@ main > section + section { border-top: 1px solid var(--line); }
    10. Kontakti
    ============================================================ */
 
-.contact-lede { margin-bottom: clamp(1.75rem, 3vw, 2.5rem); }
 
 .contact-list {
   list-style: none;
