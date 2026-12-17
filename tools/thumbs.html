@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<title>Pamjet e eventeve — 960×540</title>
+<style>
+  body { margin: 0; background: #0b070c; color: #fbf2f6; font: 15px/1.5 system-ui, sans-serif; padding: 1.5rem; }
+  figure { margin: 0 0 1.2rem; }
+  img { width: 480px; height: 270px; display: block; border-radius: 8px; }
+  figcaption { font-size: 13px; opacity: 0.7; padding-top: 0.3rem; }
+</style>
+</head>
+<body>
+<div id="out"></div>
+<script>
+/* Pret pamjet e eventeve në 16:9 dhe i ruan te assets/media/.
+   Mjet i njëhershëm; nuk është pjesë e faqes. */
+const W = 960, H = 540;
+
+/* y: nga ku fillon prerja, si pjesë e lartësisë së burimit (0 = lart) */
+const JOBS = [
+  { name: "podkasti",     y: 0.38 },
+  { name: "sprint2pilot", y: 0.5  },
+  { name: "safeyouth",    y: 0.42 },
+  { name: "pasqyra",      y: 0.5  },
+];
+
+async function run() {
+  const out = document.getElementById("out");
+  for (const job of JOBS) {
+    const img = new Image();
+    img.src = "../assets/media/raw/" + job.name + ".jpg";
+    await img.decode();
+
+    const cv = document.createElement("canvas");
+    cv.width = W;
+    cv.height = H;
+    const ctx = cv.getContext("2d");
+    ctx.imageSmoothingQuality = "high";
+
+    /* Mbulim: shkalla më e madhe, që të mos mbetet bosh */
+    const s = Math.max(W / img.width, H / img.height);
+    const dw = img.width * s, dh = img.height * s;
+    const dx = (W - dw) / 2;
+
+    /* job.y është qendra e dëshiruar e prerjes, si pjesë e lartësisë */
+    let dy = 0;
+    if (dh > H) {
+      const k = Math.min(1, Math.max(0, (job.y * dh - H / 2) / (dh - H)));
+      dy = -(dh - H) * k;
+    }
+    ctx.drawImage(img, dx, dy, dw, dh);
+
+    const blob = await new Promise(r => cv.toBlob(r, "image/jpeg", 0.82));
+    const res = await fetch("/save?name=media/" + job.name, { method: "POST", body: blob });
+    const size = await res.text();
+
+    const fig = document.createElement("figure");
+    const shown = new Image();
+    shown.src = cv.toDataURL("image/jpeg", 0.82);
+    fig.appendChild(shown);
+    const cap = document.createElement("figcaption");
+    cap.textContent = job.name + " — " + img.width + "×" + img.height + " → " + W + "×" + H +
+      ", " + Math.round(size / 1024) + " KB";
+    fig.appendChild(cap);
+    out.appendChild(fig);
+  }
+  window.__done = true;
+}
+
+run();
+</script>
+</body>
+</html>

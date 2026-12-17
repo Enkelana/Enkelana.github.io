@@ -19,7 +19,9 @@ assets/
   enkelana-laci.jpg     portreti
   card.jpg              karta 1200×630 që del kur ndahet linku shqip
   card-en.jpg           e njëjta kartë, anglisht
+  media/                pamjet nga eventet, 960×540
 tools/card.html         i vizaton ato karta (mjet, jo pjesë e faqes)
+tools/thumbs.html       pret pamjet e eventeve në 16:9 (mjet)
 ```
 
 Çdo faqe është një dokument i vetëm me seksione: Eksperienca, Projektet, Aftësitë,
