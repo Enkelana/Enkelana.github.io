@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<title>Karta e linkut — 1200×630</title>
+<style>
+  @font-face {
+    font-family: "Playfair Display";
+    src: url("../assets/fonts/playfair-display-var.woff2") format("woff2");
+    font-weight: 400 700;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: "Space Grotesk";
+    src: url("../assets/fonts/space-grotesk-var.woff2") format("woff2");
+    font-weight: 300 700;
+    font-style: normal;
+  }
+  body { margin: 0; background: #0b070c; display: grid; place-items: center; min-height: 100vh; }
+  canvas { width: 600px; height: 315px; box-shadow: 0 20px 60px #0008; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1200" height="630"></canvas>
+<script>
+/* Vizaton kartën e ndarjes: të njëjtat ngjyra e fonte si faqja.
+   Nuk shkon në prodhim — mbetet mjet, dhe del nga repo-ja pasi PNG-ja të ruhet. */
+const PINK = "#ff6fa5";
+const GOLD = "#e8c07d";
+const INK  = "#fbf2f6";
+const MUTE = "#cbaebd";
+
+function rr(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+/* Gjurmë qarku, si te sfondi i faqes */
+function traces(ctx, w, h) {
+  const grid = 42;
+  for (let t = 0; t < 14; t++) {
+    let x = Math.round(Math.random() * w / grid) * grid;
+    let y = Math.round(Math.random() * h / grid) * grid;
+    let horiz = Math.random() < 0.5;
+    let dir = Math.random() < 0.5 ? 1 : -1;
+    const pts = [[x, y]];
+    for (let i = 0; i < 5; i++) {
+      const span = (2 + Math.floor(Math.random() * 4)) * grid * dir;
+      if (horiz) x += span; else y += span;
+      x = Math.min(Math.max(x, 0), w);
+      y = Math.min(Math.max(y, 0), h);
+      pts.push([x, y]);
+      horiz = !horiz;
+      if (Math.random() < 0.35) dir = -dir;
+    }
+    ctx.strokeStyle = t % 3 === 0 ? GOLD : PINK;
+    ctx.globalAlpha = 0.14;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let k = 1; k < pts.length; k++) ctx.lineTo(pts[k][0], pts[k][1]);
+    ctx.stroke();
+    ctx.globalAlpha = 0.22;
+    ctx.fillStyle = t % 3 === 0 ? GOLD : PINK;
+    for (const p of pts) { ctx.beginPath(); ctx.arc(p[0], p[1], 3, 0, 7); ctx.fill(); }
+  }
+  ctx.globalAlpha = 1;
+}
+
+async function draw() {
+  const cv = document.getElementById("c");
+  const ctx = cv.getContext("2d");
+  const W = cv.width, H = cv.height;
+
+  await document.fonts.load('600 96px "Playfair Display"');
+  await document.fonts.load('italic 500 96px "Playfair Display"');
+  await document.fonts.load('500 26px "Space Grotesk"');
+  await document.fonts.ready;
+
+  /* Sfondi */
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, "#150c16");
+  bg.addColorStop(0.55, "#1f0f20");
+  bg.addColorStop(1, "#2a1228");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  traces(ctx, W, H);
+
+  /* Njollat */
+  for (const [cx, cy, r, col, a] of [[120, 90, 360, PINK, 0.20], [1080, 560, 320, GOLD, 0.16]]) {
+    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+    g.addColorStop(0, col);
+    g.addColorStop(1, "transparent");
+    ctx.globalAlpha = a;
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+  }
+  ctx.globalAlpha = 1;
+
+  /* Portreti djathtas */
+  const img = new Image();
+  img.src = "../assets/enkelana-laci.jpg";
+  await img.decode();
+
+  const pw = 300, ph = 375, px = W - pw - 90, py = (H - ph) / 2;
+
+  ctx.save();
+  ctx.shadowColor = "rgba(255,111,165,0.45)";
+  ctx.shadowBlur = 60;
+  rr(ctx, px, py, pw, ph, 22);
+  ctx.fillStyle = "#2a1228";
+  ctx.fill();
+  ctx.restore();
+
+  ctx.save();
+  rr(ctx, px, py, pw, ph, 22);
+  ctx.clip();
+  const s = Math.max(pw / img.width, ph / img.height);
+  ctx.drawImage(img, px + (pw - img.width * s) / 2, py + (ph - img.height * s) / 2,
+    img.width * s, img.height * s);
+  ctx.restore();
+
+  ctx.strokeStyle = GOLD;
+  ctx.globalAlpha = 0.6;
+  ctx.lineWidth = 2;
+  rr(ctx, px, py, pw, ph, 22);
+  ctx.stroke();
+  ctx.globalAlpha = 1;
+
+  /* Qoshet */
+  const C = 34, O = 16;
+  ctx.strokeStyle = GOLD;
+  ctx.lineWidth = 3;
+  ctx.globalAlpha = 0.9;
+  const corners = [
+    [px - O, py - O, 1, 1], [px + pw + O, py - O, -1, 1],
+    [px - O, py + ph + O, 1, -1], [px + pw + O, py + ph + O, -1, -1],
+  ];
+  for (const [cx, cy, sx, sy] of corners) {
+    ctx.beginPath();
+    ctx.moveTo(cx + sx * C, cy);
+    ctx.lineTo(cx + sx * 10, cy);
+    ctx.quadraticCurveTo(cx, cy, cx, cy + sy * 10);
+    ctx.lineTo(cx, cy + sy * C);
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+
+  /* Teksti majtas */
+  const L = 90;
+
+  ctx.fillStyle = PINK;
+  ctx.beginPath();
+  ctx.arc(L + 6, 136, 6, 0, 7);
+  ctx.fill();
+  ctx.font = '500 22px "Space Grotesk", monospace';
+  ctx.fillStyle = MUTE;
+  ctx.letterSpacing = "3px";
+  ctx.fillText("TIRANË, SHQIPËRI", L + 26, 144);
+  ctx.letterSpacing = "0px";
+
+  ctx.font = '560 104px "Playfair Display", serif';
+  ctx.fillStyle = INK;
+  ctx.fillText("Enkelana", L, 262);
+
+  const grad = ctx.createLinearGradient(L, 300, L + 340, 380);
+  grad.addColorStop(0, PINK);
+  grad.addColorStop(1, GOLD);
+  ctx.font = 'italic 500 104px "Playfair Display", serif';
+  ctx.fillStyle = grad;
+  ctx.fillText("Laçi", L, 374);
+
+  ctx.font = '500 25px "Space Grotesk", monospace';
+  ctx.fillStyle = MUTE;
+  ctx.letterSpacing = "1px";
+  ctx.fillText("Full-Stack Developer  ·  Software Engineer", L, 440);
+
+  /* Vija ndarëse dhe adresa */
+  ctx.strokeStyle = "rgba(255,111,165,0.35)";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(L, 486);
+  ctx.lineTo(L + 430, 486);
+  ctx.stroke();
+
+  ctx.font = '600 24px "Space Grotesk", monospace';
+  ctx.fillStyle = PINK;
+  ctx.fillText("enkelana.github.io", L, 528);
+  ctx.letterSpacing = "0px";
+
+  window.__ready = true;
+}
+
+draw();
+
+window.saveCard = async function () {
+  const cv = document.getElementById("c");
+  const blob = await new Promise(r => cv.toBlob(r, "image/jpeg", 0.92));
+  const res = await fetch("/save", { method: "POST", body: blob });
+  return (await res.text()) + " bajt";
+};
+</script>
+</body>
+</html>

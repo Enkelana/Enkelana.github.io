@@ -17,10 +17,12 @@ assets/
   app.js                tema, scroll-spy, zbulimi gjatë rrëshqitjes
   fonts/                Playfair Display + Space Grotesk, me licencat OFL
   enkelana-laci.jpg     portreti
+  card.jpg              karta 1200×630 që del kur ndahet linku
+tools/card.html         e vizaton atë kartë (mjet, jo pjesë e faqes)
 ```
 
-Çdo faqe është një dokument i vetëm me seksione: Profili, Eksperienca, Projektet,
-Aftësitë, Arsimi dhe Kontakti. Ndërruesi i gjuhës lart djathtas kalon mes `/` dhe `/en/`.
+Çdo faqe është një dokument i vetëm me seksione: Eksperienca, Projektet, Aftësitë,
+Arsimi dhe Kontakti. Ndërruesi i gjuhës lart djathtas kalon mes `/` dhe `/en/`.
 
 Temat e ndritshme dhe të errëta vijnë nga `prefers-color-scheme`; butoni e mbivendos
 zgjedhjen e sistemit dhe e mban mend në `localStorage`.
@@ -48,6 +50,19 @@ Dekori është në tri shtresa, të gjitha `aria-hidden`:
 - **korniza e portretit** — unazë ari, shkëlqim rozo dhe katër qoshe
 
 Me `prefers-reduced-motion` njollat ngrijnë dhe canvas-i fshihet fare.
+
+## Karta e linkut
+
+Kur linku ndahet në LinkedIn, Facebook ose kudo tjetër, del `assets/card.jpg` —
+1200×630, me emrin, rolin, adresën dhe portretin, në të njëjtat ngjyra e fonte si faqja.
+E deklarojnë `og:image` me `og:image:width`/`height`, dhe `twitter:card` me vlerën
+`summary_large_image`, që të dalë e plotë e jo si katror i vogël.
+
+Për ta ribërë: nis serverin lokal, hap `/tools/card.html`, dhe në konsolë thirr
+`saveCard()` — e vizaton në `<canvas>` dhe e dërgon te serveri. Serveri që e ruan
+nuk është pjesë e repo-s; një server i thjeshtë statik mjafton për ta parë, por jo
+për ta ruajtur. Më e shpejtë: hap faqen, kliko me të djathtën mbi kanavacë dhe
+ruaje si imazh.
 
 ## Fontet
 
