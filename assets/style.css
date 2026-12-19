@@ -373,6 +373,24 @@ a { color: inherit; }
   :root:not([data-theme]) .icon-sun { display: none; }
 }
 
+/* Kalimi mes shqipes dhe anglishtes.
+   Pa këtë, ndërrimi i gjuhës është një pulsim i bardhë: faqja ribëhet
+   nga e para. Me të, shfletuesi i shkrin të dyja. Tri gjëra mbajnë
+   emrin e vet, që të mos pulsojnë bashkë me pjesën tjetër — koka,
+   emri te kreu dhe portreti janë të njëjtat në të dyja faqet.
+   Shfletuesit që s'e njohin thjesht lundrojnë si më parë. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  .site-header { view-transition-name: koka; }
+  #hero-title { view-transition-name: emri; }
+  .portrait { view-transition-name: portreti; }
+
+  ::view-transition-group(root) { animation-duration: 320ms; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation-timing-function: var(--ease); }
+}
+
 /* Shiriti i progresit — pa JavaScript aty ku shfletuesi e mbështet */
 .progress {
   position: fixed;
