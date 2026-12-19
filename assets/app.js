@@ -113,6 +113,8 @@
 
   function wireReveal() {
     if (reduced.matches || !("IntersectionObserver" in window)) return;
+    // CSS-ja e bën vetë aty ku e mbështet; mos e bëj dy herë.
+    if (CSS.supports && CSS.supports("animation-timeline: view()")) return;
 
     var targets = document.querySelectorAll(
       ".section-head, .timeline > li, .cards > li, .grid-2 > *, .stats > li, " +

@@ -916,6 +916,32 @@ picture { display: contents; }
 }
 .reveal.is-in { opacity: 1; transform: none; }
 
+/* Aty ku shfletuesi di t'i lidhë animacionet me rrëshqitjen, e bën vetë:
+   pa JavaScript, pa vrojtues, dhe pa mbetur asgjë e padukshme nëse diçka
+   shkon keq — gama mbyllet sa elementi hyn gjysmën e rrugës. app.js e
+   kalon vrojtuesin kur ky mbështetje ekziston. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .section-head,
+  .timeline > li,
+  .cards > li,
+  .grid-2 > *,
+  .stats > li,
+  .plain-grid > *,
+  .media-list > li,
+  .site-card,
+  .contact-list {
+      animation: ngjit linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 50%;
+    }
+  }
+}
+@keyframes ngjit {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; }
 }
