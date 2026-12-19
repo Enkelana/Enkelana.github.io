@@ -537,6 +537,9 @@ main > section + section { border-top: 1px solid var(--line); }
   background: var(--accent-soft);
   z-index: 0;
 }
+/* <picture> s’duhet t’i prishë rregullat: e bën <img>-in fëmijën e vërtetë */
+picture { display: contents; }
+
 .portrait {
   position: relative;
   z-index: 1;

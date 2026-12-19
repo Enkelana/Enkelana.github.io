@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="sq"><head><meta charset="utf-8"><title>Pamjet në WebP</title>
+<style>body{background:#111;color:#eee;font:13px/1.5 ui-monospace,monospace;padding:14px;margin:0}
+td{padding:2px 10px 2px 0}th{text-align:left;padding-right:10px}.w{color:#7fd88f}.b{color:#ff8fb0}</style>
+</head><body><h3 style="font:600 15px system-ui">Shndërrimi në WebP</h3>
+<table id="t"><tr><th>skedari<th>JPEG<th>WebP<th>kursim</tr></table>
+<p id="s">duke punuar…</p>
+<script>
+/* Lexon secilën pamje, e ruan sërish si WebP pranë saj. Cilësia 0.82. */
+const JOBS = [
+  "enkelana-laci",
+  "card", "card-en",
+  "media/proj-pasqyra", "media/proj-safeyouth",
+  "media/hapderen", "media/podkasti", "media/pasqyra", "media/safeyouth", "media/sprint2pilot",
+];
+(async function () {
+  const t = document.getElementById("t");
+  let jTot = 0, wTot = 0;
+  for (const name of JOBS) {
+    const res = await fetch("../assets/" + name + ".jpg");
+    const jb = await res.blob();
+    const img = new Image();
+    img.src = URL.createObjectURL(jb);
+    await img.decode();
+
+    const cv = document.createElement("canvas");
+    cv.width = img.width; cv.height = img.height;
+    cv.getContext("2d").drawImage(img, 0, 0);
+    const wb = await new Promise(function (r) { cv.toBlob(r, "image/webp", 0.82); });
+    if (!wb || wb.type !== "image/webp") { throw new Error("pa WebP: " + name); }
+
+    await fetch("/save?name=" + name, { method: "POST", body: wb });
+
+    jTot += jb.size; wTot += wb.size;
+    const row = t.insertRow();
+    row.innerHTML = "<td>" + name + "<td class=b>" + Math.round(jb.size / 1024) + " KB" +
+      "<td class=w>" + Math.round(wb.size / 1024) + " KB" +
+      "<td>" + Math.round(100 - wb.size / jb.size * 100) + "%";
+  }
+  document.getElementById("s").textContent =
+    "Gjithsej " + Math.round(jTot / 1024) + " KB → " + Math.round(wTot / 1024) +
+    " KB (" + Math.round(100 - wTot / jTot * 100) + "% më pak)";
+  window.__done = true;
+})();
+</script></body></html>
