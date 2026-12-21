@@ -750,23 +750,74 @@ picture { display: contents; }
   display: grid;
   gap: 1px;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  background: var(--line);
+  background: var(--bg);
   border: 1px solid var(--line);
   border-radius: var(--r-md);
   overflow: hidden;
 }
-.grid-2 > * { background: var(--bg); padding: 1.35rem 1.5rem; }
+.grid-2 > * {
+  background: var(--bg);
+  /* Hija mbush te carat 1px: keshtu nje qelize bosh nuk del bllok me ngjyre. */
+  box-shadow: 0 0 0 1px var(--line);
+  padding: 1.5rem 1.6rem 1.6rem;
+  transition: background 260ms var(--ease);
+}
+.grid-2 > *:hover { background: var(--elev); }
 
 .skill-group h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   font-family: var(--mono);
   font-size: var(--t-label);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-3);
   font-weight: 500;
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.9rem;
 }
-.skill-group p { color: var(--ink); font-size: 0.925rem; line-height: 1.6; }
+/* Vija e vogel ngjyre para titullit: e lidh bllokun me pjesen tjeter te faqes. */
+.skill-group h3::before {
+  content: "";
+  width: 14px;
+  height: 1.5px;
+  flex: none;
+  background: var(--accent);
+  transition: width 260ms var(--ease);
+}
+.grid-2 > *:hover h3::before { width: 22px; }
+
+.chips {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.chips li {
+  font-size: 0.8rem;
+  line-height: 1;
+  padding: 0.44rem 0.7rem;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink-2);
+  white-space: nowrap;
+  transition: color 220ms var(--ease), border-color 220ms var(--ease), transform 220ms var(--ease);
+}
+.chips li:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.chips .lvl {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+}
+.chips li:hover .lvl { color: var(--accent); }
 
 /* Blloqet e arsimit nuk janë qeliza rrjete */
 .plain-grid {
