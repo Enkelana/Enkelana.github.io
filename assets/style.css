@@ -819,16 +819,15 @@ picture { display: contents; }
 }
 .chips li:hover .lvl { color: var(--accent); }
 
-/* Blloqet e arsimit nuk janë qeliza rrjete */
-.plain-grid {
+/* Arsimi rri siper, certifikatat poshte: ndryshe gjysma e majte mbetej bosh. */
+.edu-stack {
   display: grid;
-  gap: clamp(1.75rem, 4vw, 3rem);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: clamp(2.2rem, 5vw, 3.2rem);
 }
 
 .block-title {
   font-size: var(--t-h3);
-  margin-bottom: 1.1rem;
+  margin-bottom: 1.3rem;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -842,27 +841,65 @@ picture { display: contents; }
   font-weight: 500;
 }
 
-.edu-item { padding-left: 0.9rem; border-left: 2px solid var(--line-2); }
-.edu-item + .edu-item { margin-top: 1.1rem; }
-.edu-item strong { display: block; color: var(--ink); font-weight: 640; }
-.edu-item span { font-size: var(--t-small); color: var(--ink-3); }
-
-/* Certifikatat: titulli, lëshuesi, dhe lidhja që e vërteton */
-.cert-list { list-style: none; padding: 0; display: grid; gap: 0.85rem; }
-.cert-list > li {
-  position: relative;
-  padding-left: 1.3rem;
-  line-height: 1.45;
+.edu-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
 }
-.cert-list > li::before {
+.edu-item {
+  position: relative;
+  padding: 1.15rem 1.3rem;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-md);
+  background: var(--bg);
+  overflow: hidden;
+  transition: border-color 260ms var(--ease), transform 260ms var(--ease);
+}
+/* Shiriti i holle majtas e lidh bllokun me ngjyren e faqes. */
+.edu-item::before {
   content: "";
   position: absolute;
-  left: 0;
-  top: 0.62em;
-  width: 7px; height: 1.5px;
-  background: var(--accent);
+  left: 0; top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(var(--accent), var(--accent-2));
+  opacity: 0.75;
 }
-.cert-list strong {
+.edu-item:hover { border-color: var(--accent); transform: translateY(-2px); }
+.edu-item strong { display: block; color: var(--ink); font-weight: 640; line-height: 1.35; }
+.edu-item span { display: block; font-size: var(--t-small); color: var(--ink-3); margin-top: 0.3rem; }
+.edu-item .gpa {
+  display: inline-block;
+  margin-top: 0.7rem;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  color: var(--ink-2);
+}
+
+/* Certifikatat: titulli, leshuesi, dhe lidhja qe e verteton */
+.cert-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+.cert {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.05rem 1.2rem 1.1rem;
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-md);
+  background: var(--bg);
+  line-height: 1.45;
+  transition: border-color 260ms var(--ease), transform 260ms var(--ease);
+}
+.cert:hover { border-color: var(--accent); transform: translateY(-2px); }
+.cert strong {
   display: block;
   font-weight: 620;
   font-size: 0.925rem;
@@ -874,22 +911,32 @@ picture { display: contents; }
   font-size: 0.74rem;
   letter-spacing: 0.02em;
   color: var(--ink-3);
-  margin-top: 0.15rem;
+  margin-top: 0.3rem;
 }
+/* Lidhja rri poshte, ne nje rresht per te gjitha kartat. */
+.cert .cert-link,
+.cert .cert-foot { margin-top: auto; padding-top: 0.7rem; }
 .cert-foot { display: flex; flex-wrap: wrap; gap: 0.1rem 1rem; }
 .cert-link {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  margin-top: 0.3rem;
+  align-self: flex-start;
   font-weight: 620;
   font-size: 0.82rem;
   color: var(--accent);
   text-decoration: none;
 }
+/* Nje lidhje e vetme: e gjithe karta behet e klikueshme. */
+.cert-link.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
 .cert-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .cert-link svg { transition: transform 260ms var(--ease); flex: none; }
 .cert-link:hover svg { transform: translate(2px, -2px); }
+.cert:hover .cert-link.cover svg { transform: translate(2px, -2px); }
 
 /* Karta e faqes, pak para kontaktit */
 .site-card {
@@ -996,7 +1043,7 @@ picture { display: contents; }
   .cards > li,
   .grid-2 > *,
   .stats > li,
-  .plain-grid > *,
+  .edu-stack > *,
   .media-list > li,
   .site-card,
   .contact-list {

@@ -118,7 +118,7 @@
 
     var targets = document.querySelectorAll(
       ".section-head, .timeline > li, .cards > li, .grid-2 > *, .stats > li, " +
-      ".plain-grid > *, .media-list > li, .site-card, .contact-list"
+      ".edu-stack > *, .media-list > li, .site-card, .contact-list"
     );
     if (!targets.length) return;
 
