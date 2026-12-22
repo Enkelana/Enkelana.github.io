@@ -500,6 +500,11 @@ main > section + section { border-top: 1px solid var(--line); }
   background-clip: text;
   font-style: italic;
   font-weight: 500;
+  /* background-clip: text e pret ngjyren te kufiri i rreshtit: bishti i ç
+     dhe maja e shkronjave dalin jashte. Frymemarrja poshte e lart e kthen
+     ngjyren, dhe marzhi negativ e le paraqitjen si ishte. */
+  padding: 0.1em 0.08em 0.2em;
+  margin: -0.1em -0.08em -0.2em;
 }
 
 .role {
@@ -1180,9 +1185,14 @@ picture { display: contents; }
 }
 .stats .n {
   display: block;
+  width: max-content;
+  max-width: 100%;
   font-family: var(--display);
   font-size: clamp(2rem, 1.2rem + 2.6vw, 3.25rem);
-  line-height: 1;
+  /* Po ashtu ketu: rreshti i ngushte i priste numrat ne maje. */
+  line-height: 1.16;
+  padding: 0.04em 0.06em;
+  margin: -0.04em -0.06em;
   font-weight: 560;
   color: transparent;
   background: linear-gradient(120deg, var(--accent), var(--accent-2));
