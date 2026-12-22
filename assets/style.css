@@ -1310,6 +1310,8 @@ picture { display: contents; }
   color: var(--ink-2);
   font-size: 0.95rem;
 }
+/* Paragrafi i dyte i nje zeri do fryme, ndryshe ngjitet me te parin. */
+.media-list p:not(.when):not(.media-foot) + p:not(.media-foot) { margin-top: 0.6rem; }
 
 .media-shot {
   display: block;
