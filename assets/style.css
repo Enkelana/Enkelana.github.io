@@ -1030,6 +1030,10 @@ picture { display: contents; }
   transition: opacity 220ms, transform 260ms var(--ease);
 }
 .contact-list a:hover .go { opacity: 1; transform: translateX(0); }
+/* Pa mi: shigjeta rri gjysem e dukshme, qe te mos mungoje ne telefon. */
+@media (hover: none) {
+  .contact-list .go { opacity: 0.45; transform: none; }
+}
 
 /* ============================================================
    11. Fundi
@@ -1346,3 +1350,35 @@ picture { display: contents; }
 .media-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .media-link svg { transition: transform 260ms var(--ease); flex: none; }
 .media-link:hover svg { transform: translate(2px, -2px); }
+
+
+/* ============================================================
+   14. Faqja 404
+   ============================================================ */
+
+.lost {
+  min-height: 82vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0.4rem;
+  padding-block: clamp(3rem, 10vw, 7rem);
+}
+.lost h1 {
+  font-size: clamp(2rem, 1.3rem + 3vw, 3.4rem);
+  line-height: 1.05;
+  margin-bottom: 0.9rem;
+}
+.lost-text {
+  color: var(--ink-2);
+  max-width: 48ch;
+  font-size: 1rem;
+}
+.lost-text + .lost-text { margin-top: 0.5rem; color: var(--ink-3); }
+.lost-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.8rem;
+}
