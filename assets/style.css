@@ -885,15 +885,25 @@ picture { display: contents; }
 }
 
 /* Certifikatat: titulli, leshuesi, dhe lidhja qe e verteton */
+/* Flex, jo grid: keshtu kartat e rreshtit te fundit shtrihen e mbushin
+   gjeresine, ne vend qe nje e vetme te mbetet e vetmuar majtas. */
 .cert-list {
   list-style: none;
   padding: 0;
-  display: grid;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.8rem;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+.cert-cell {
+  display: flex;
+  flex: 1 1 17rem;
+  /* Karta e gjere e di vete sa e gjere eshte dhe e rendit permbajtjen ne rresht. */
+  container-type: inline-size;
 }
 .cert {
   position: relative;
+  flex: 1;
   display: flex;
   flex-direction: column;
   padding: 1.05rem 1.2rem 1.1rem;
@@ -942,6 +952,21 @@ picture { display: contents; }
 .cert-link svg { transition: transform 260ms var(--ease); flex: none; }
 .cert-link:hover svg { transform: translate(2px, -2px); }
 .cert:hover .cert-link.cover svg { transform: translate(2px, -2px); }
+
+/* Kur karta del e gjere (rreshti i fundit), titulli, leshuesi dhe lidhja
+   rrine ne nje rresht: ndryshe mbetej shume vend bosh djathtas. */
+@container (min-width: 27rem) {
+  .cert {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 1.6rem;
+  }
+  .cert strong { flex: 1 1 auto; }
+  .cert-meta { margin-top: 0; }
+  .cert .cert-link,
+  .cert .cert-foot { margin-top: 0; padding-top: 0; }
+}
 
 /* Karta e faqes, pak para kontaktit */
 .site-card {
