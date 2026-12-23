@@ -9,14 +9,26 @@
    ============================================================ */
 
 @font-face {
-  font-family: "Playfair Display";
-  src: url("fonts/playfair-display-var.woff2") format("woff2-variations"),
-       url("fonts/playfair-display-var.woff2") format("woff2");
-  font-weight: 400 700;
+  font-family: "Fraunces";
+  src: url("fonts/fraunces-var.woff2") format("woff2-variations"),
+       url("fonts/fraunces-var.woff2") format("woff2");
+  font-weight: 300 800;
   font-style: normal;
   font-display: swap;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
     U+02DC, U+2000-206F, U+2122, U+2212;
+}
+
+/* I perpjeti i Fraunces-it rendon vetem per mbiemrin te kreu: skedari mban
+   gjashte shkronja ne vend te gjithe alfabetit, 4 KB ne vend te 80. */
+@font-face {
+  font-family: "Fraunces Emri";
+  src: url("fonts/fraunces-emri.woff2") format("woff2-variations"),
+       url("fonts/fraunces-emri.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+4C, U+61, U+63, U+69, U+E7;
 }
 
 @font-face {
@@ -38,7 +50,7 @@
   color-scheme: dark light;
 
   /* Tipografia */
-  --display: "Playfair Display", ui-serif, Georgia, "Times New Roman", serif;
+  --display: "Fraunces", ui-serif, Georgia, "Times New Roman", serif;
   --ui: "Space Grotesk", ui-sans-serif, system-ui, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
   --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI Variable Text",
@@ -498,6 +510,7 @@ main > section + section { border-top: 1px solid var(--line); }
   background: linear-gradient(100deg, var(--accent) 0%, var(--accent-2) 70%);
   -webkit-background-clip: text;
   background-clip: text;
+  font-family: "Fraunces Emri", var(--display);
   font-style: italic;
   font-weight: 500;
   /* background-clip: text e pret ngjyren te kufiri i rreshtit: bishti i ç

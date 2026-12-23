@@ -5,10 +5,16 @@
 <title>Karta e linkut — 1200×630</title>
 <style>
   @font-face {
-    font-family: "Playfair Display";
-    src: url("../assets/fonts/playfair-display-var.woff2") format("woff2");
+    font-family: "Fraunces";
+    src: url("../assets/fonts/fraunces-var.woff2") format("woff2");
     font-weight: 400 700;
     font-style: normal;
+  }
+  @font-face {
+    font-family: "Fraunces Emri";
+    src: url("../assets/fonts/fraunces-emri.woff2") format("woff2");
+    font-weight: 400 600;
+    font-style: italic;
   }
   @font-face {
     font-family: "Space Grotesk";
@@ -83,8 +89,8 @@ async function draw() {
   const ctx = cv.getContext("2d");
   const W = cv.width, H = cv.height;
 
-  await document.fonts.load('600 96px "Playfair Display"');
-  await document.fonts.load('italic 500 96px "Playfair Display"');
+  await document.fonts.load('600 96px "Fraunces"');
+  await document.fonts.load('italic 500 96px "Fraunces Emri"');
   await document.fonts.load('500 26px "Space Grotesk"');
   await document.fonts.ready;
 
@@ -171,14 +177,14 @@ async function draw() {
   ctx.fillText(T.place, L + 26, 144);
   ctx.letterSpacing = "0px";
 
-  ctx.font = '560 104px "Playfair Display", serif';
+  ctx.font = '560 104px "Fraunces", serif';
   ctx.fillStyle = INK;
   ctx.fillText("Enkelana", L, 262);
 
   const grad = ctx.createLinearGradient(L, 300, L + 340, 380);
   grad.addColorStop(0, PINK);
   grad.addColorStop(1, GOLD);
-  ctx.font = 'italic 500 104px "Playfair Display", serif';
+  ctx.font = 'italic 500 104px "Fraunces Emri", "Fraunces", serif';
   ctx.fillStyle = grad;
   ctx.fillText("Laçi", L, 374);
 
