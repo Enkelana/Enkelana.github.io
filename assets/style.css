@@ -671,6 +671,13 @@ picture { display: contents; }
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
 }
 
+/* Me kater projekte, dy rreshta nga dy rrine me mire se tre plus nje vetem. */
+@media (min-width: 60rem) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 .card {
   --pad: clamp(1.4rem, 3vw, 1.9rem);
   position: relative;
